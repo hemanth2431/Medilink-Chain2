@@ -1,0 +1,129 @@
+name: Comprehensive Test Suite & Excel Reports Automation
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run-all-tests:
+    name: Build, Run Real Tests & Generate Excel Reports
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java Development Kit (JDK 17)
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: 'pip'
+
+      - name: Install Python Test & Report Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Validate Workflow YAML Syntax
+        run: |
+          python -c "import yaml, glob; [yaml.safe_load(open(f)) for f in glob.glob('.github/workflows/*.yml')]; print('YAML valid')"
+
+      - name: Grant Execute Permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build Debug APK & Run Android JUnit Unit Tests
+        env:
+          MAPS_API_KEY: ${{ secrets.MAPS_API_KEY }}
+        run: ./gradlew assembleDebug testDebugUnitTest --no-daemon -Dorg.gradle.java.home="$JAVA_HOME"
+
+      - name: Execute Web Client & API Verification (Selenium Runner)
+        env:
+          MEDILINK_WEB_URL: ${{ vars.MEDILINK_WEB_URL || 'http://localhost:3000' }}
+        run: node selenium-tests/tests/login-tests.js
+
+      - name: Execute Android Manifest, APK & Appium Verification
+        run: node appium-tests/tests/app-login-tests.js
+
+      - name: Execute Baseline Load Test (100 Virtual Users / 60s)
+        env:
+          LOAD_VUS: '100'
+          LOAD_DURATION_SEC: '60'
+        run: node load-tests/baseline-load-test.js
+
+      - name: Execute Non-Destructive Security DAST Checks
+        run: node scripts/security_dast_check.js
+
+      - name: Generate All Real-Result Excel Test Reports
+        run: |
+          python generate_selenium_excel.py
+          python generate_appium_excel.py
+          python generate_load_test_excel.py
+          python generate_security_excels.py
+          python generate_master_test_reports.py
+
+      - name: Upload All Excel Reports, Logs & Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: All-Test-Excel-Reports
+          if-no-files-found: warn
+          path: |
+            MediLinkChain_Web_Test_Report.xlsx
+            MediLinkChain_Android_Test_Report.xlsx
+            MediLinkChain_Security_Test_Report.xlsx
+            MediLinkChain_Complete_Test_Summary.xlsx
+            selenium-tests/selenium_test_cases_summary.xlsx
+            selenium-tests/selenium-results.json
+            selenium-tests/screenshots/
+            appium-tests/appium_test_cases_summary.xlsx
+            appium-tests/appium-results.json
+            load-tests/load_test_report.xlsx
+            load-tests/load-results.json
+            Vulnerability Test Results/
+            app/build/test-results/testDebugUnitTest/
+          retention-days: 90
+
+      - name: Publish Real Test Execution Summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          def load(p):
+              return json.load(open(p)) if os.path.exists(p) else {}
+          sel = load("selenium-tests/selenium-results.json")
+          app = load("appium-tests/appium-results.json")
+          ld = load("load-tests/load-results.json")
+          dast = load("Vulnerability Test Results/dast-results.json")
+          lines = [
+              "## MediLinkChain Automated QA & Load Test Summary",
+              "| Suite | Total | Passed | Failed | Skipped | Notes |",
+              "|---|---:|---:|---:|---:|---|",
+              f"| Web & API | {sel.get('totalTestCases', 0)} | {sel.get('passed', 0)} | {sel.get('failed', 0)} | {sel.get('skipped', 0)} | {sel.get('webServerNote', '')} |",
+              f"| Android (JUnit + Appium) | {app.get('totalTestCases', 0)} | {app.get('passed', 0)} | {app.get('failed', 0)} | {app.get('skipped', 0)} | JUnit={app.get('junitTestsDetected', 0)} |",
+              f"| Security DAST | {dast.get('totalChecks', 0)} | {dast.get('passed', 0)} | {dast.get('failed', 0)} | 0 | Critical={dast.get('criticalFailures', 0)} |",
+              "",
+              f"**Baseline Load Test:** {ld.get('totalRequests', 0)} requests in {ld.get('actualDurationSec', 0)}s | RPS={ld.get('requestsPerSecond', 0)} | Avg={ld.get('latencyMs', {}).get('avg', 0)}ms | Error Rate={ld.get('errorRatePercent', 0)}%",
+          ]
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as f:
+                  f.write("\n".join(lines) + "\n")
+          print("\n".join(lines))
+          PY
