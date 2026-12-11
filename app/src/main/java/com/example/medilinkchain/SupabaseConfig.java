@@ -10,7 +10,7 @@ package com.example.medilinkchain;
  * 1. Open:  local.properties   (in the project root — same folder as build.gradle.kts)
  * 2. Add this line at the bottom:
  *
- *        SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+ *        SUPABASE_ANON_KEY=<your_supabase_publishable_or_anon_key>
  *
  *    (replace with your actual key from Supabase Dashboard → Project Settings → API → anon/public)
  *
