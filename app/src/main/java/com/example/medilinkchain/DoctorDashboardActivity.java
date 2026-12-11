@@ -106,13 +106,19 @@ public class DoctorDashboardActivity extends AppCompatActivity {
                     if (itemId == R.id.nav_doctor_dashboard) {
                         return true;
                     } else if (itemId == R.id.nav_doctor_scan) {
-                        startActivity(new Intent(DoctorDashboardActivity.this, DoctorScanActivity.class));
+                        Intent navIntent = new Intent(DoctorDashboardActivity.this, DoctorScanActivity.class);
+                        navIntent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                        startActivity(navIntent);
                         return true;
                     } else if (itemId == R.id.nav_doctor_patients) {
-                        startActivity(new Intent(DoctorDashboardActivity.this, DoctorHospitalPatientsActivity.class));
+                        Intent navIntent = new Intent(DoctorDashboardActivity.this, DoctorHospitalPatientsActivity.class);
+                        navIntent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                        startActivity(navIntent);
                         return true;
                     } else if (itemId == R.id.nav_doctor_profile) {
-                        startActivity(new Intent(DoctorDashboardActivity.this, DoctorProfileActivity.class));
+                        Intent navIntent = new Intent(DoctorDashboardActivity.this, DoctorProfileActivity.class);
+                        navIntent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                        startActivity(navIntent);
                         return true;
                     }
                     return false;

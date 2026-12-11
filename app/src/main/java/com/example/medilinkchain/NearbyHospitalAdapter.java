@@ -1,9 +1,9 @@
 package com.example.medilinkchain;
 
+import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -50,12 +50,12 @@ public class NearbyHospitalAdapter extends RecyclerView.Adapter<NearbyHospitalAd
         if (query == null || query.trim().isEmpty()) {
             displayedList.addAll(originalList);
         } else {
-            String lower = query.toLowerCase().trim();
+            String lower = query.toLowerCase(Locale.ROOT).trim();
             for (OsmHospital h : originalList) {
-                if (h.getName().toLowerCase().contains(lower) ||
-                    h.getAddress().toLowerCase().contains(lower) ||
-                    h.getSpecialty().toLowerCase().contains(lower) ||
-                    h.getFacilityType().toLowerCase().contains(lower)) {
+                if (h.getName().toLowerCase(Locale.ROOT).contains(lower) ||
+                        h.getAddress().toLowerCase(Locale.ROOT).contains(lower) ||
+                        h.getSpecialty().toLowerCase(Locale.ROOT).contains(lower) ||
+                        h.getFacilityType().toLowerCase(Locale.ROOT).contains(lower)) {
                     displayedList.add(h);
                 }
             }
@@ -96,28 +96,48 @@ public class NearbyHospitalAdapter extends RecyclerView.Adapter<NearbyHospitalAd
         holder.tvHospitalName.setText(hospital.getName());
         holder.tvHospitalAddress.setText(hospital.getAddress());
         holder.tvFacilityTag.setText(hospital.getFacilityType() + " · " + hospital.getSpecialty());
-        holder.tvDistanceBadge.setText(hospital.getShortDistance());
 
-        // Coordinates for transparency
+        if (hospital.getDistanceMeters() >= 0f) {
+            holder.tvDistanceBadge.setVisibility(View.VISIBLE);
+            holder.tvDistanceBadge.setText(hospital.getShortDistance());
+        } else {
+            holder.tvDistanceBadge.setVisibility(View.GONE);
+        }
+
         holder.tvCoordinates.setText(String.format(Locale.US, "GPS: %.4f, %.4f", hospital.getLatitude(), hospital.getLongitude()));
 
-        // Phone if available
-        if (hospital.getPhone() != null && !hospital.getPhone().trim().isEmpty()) {
+        boolean hasPhone = hospital.getPhone() != null && !hospital.getPhone().trim().isEmpty();
+        if (hasPhone) {
             holder.layoutPhone.setVisibility(View.VISIBLE);
             holder.tvHospitalPhone.setText(hospital.getPhone());
             holder.layoutPhone.setOnClickListener(v -> {
-                if (actionListener != null) {
-                    actionListener.onCallClicked(hospital);
-                }
+                if (actionListener != null) actionListener.onCallClicked(hospital);
+            });
+
+            holder.btnCallHospital.setEnabled(true);
+            holder.btnCallHospital.setAlpha(1.0f);
+            holder.btnCallHospital.setText("Call Hospital");
+            holder.btnCallHospital.setTextColor(0xFF059669);
+            holder.btnCallHospital.setIconTint(ColorStateList.valueOf(0xFF059669));
+            holder.btnCallHospital.setStrokeColor(ColorStateList.valueOf(0xFF059669));
+            holder.btnCallHospital.setOnClickListener(v -> {
+                if (actionListener != null) actionListener.onCallClicked(hospital);
             });
         } else {
             holder.layoutPhone.setVisibility(View.GONE);
             holder.layoutPhone.setOnClickListener(null);
+
+            holder.btnCallHospital.setEnabled(false);
+            holder.btnCallHospital.setAlpha(0.55f);
+            holder.btnCallHospital.setText("No Contact");
+            holder.btnCallHospital.setTextColor(0xFF94A3B8);
+            holder.btnCallHospital.setIconTint(ColorStateList.valueOf(0xFF94A3B8));
+            holder.btnCallHospital.setStrokeColor(ColorStateList.valueOf(0xFFCBD5E1));
+            holder.btnCallHospital.setOnClickListener(null);
         }
 
-        // Selection highlight
         if (selectedPosition == position) {
-            holder.cardRoot.setStrokeColor(0xFF8E24AA); // Theme Purple/Blue highlight
+            holder.cardRoot.setStrokeColor(0xFF8E24AA);
             holder.cardRoot.setStrokeWidth(4);
             holder.cardRoot.setCardElevation(8f);
         } else {
@@ -157,6 +177,7 @@ public class NearbyHospitalAdapter extends RecyclerView.Adapter<NearbyHospitalAd
         TextView tvHospitalPhone;
         TextView tvCoordinates;
         LinearLayout layoutPhone;
+        MaterialButton btnCallHospital;
         MaterialButton btnDirections;
 
         public HospitalViewHolder(@NonNull View itemView) {
@@ -169,6 +190,7 @@ public class NearbyHospitalAdapter extends RecyclerView.Adapter<NearbyHospitalAd
             tvHospitalPhone = itemView.findViewById(R.id.tvHospitalPhone);
             tvCoordinates = itemView.findViewById(R.id.tvCoordinates);
             layoutPhone = itemView.findViewById(R.id.layoutPhone);
+            btnCallHospital = itemView.findViewById(R.id.btnCallHospital);
             btnDirections = itemView.findViewById(R.id.btnDirections);
         }
     }

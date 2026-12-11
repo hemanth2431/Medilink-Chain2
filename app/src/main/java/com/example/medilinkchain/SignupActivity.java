@@ -26,13 +26,16 @@ import java.util.Map;
 /**
  * SignupActivity — Patient Account Registration Screen for MediLinkChain.
  *
- * Implements direct registration and authentication:
- * - Direct login without mandatory email verification
- * - Supabase + Firebase user identity creation
- * - Session verification before dashboard routing
- * - Friendly error handling for duplicate emails and network issues
+ * OTP Flow (Registration):
+ *   1. User fills email + password → validation
+ *   2. sendOtp(email, "REGISTER") called → Loading shown
+ *   3. EmailOtpActivity launched for code entry
+ *   4. On RESULT_OK → Firebase + Supabase account creation proceeds
+ *   5. Session established → Dashboard navigation
  */
 public class SignupActivity extends AppCompatActivity {
+
+    private static final int REQUEST_OTP = 1001;
 
     private EditText signupEmail, signupPassword, signupConfirmPassword;
     private RelativeLayout signupBtn;
@@ -44,6 +47,10 @@ public class SignupActivity extends AppCompatActivity {
     private SessionManager sessionManager;
     private boolean isPasswordVisible = false;
     private boolean isConfirmPasswordVisible = false;
+
+    // Held across OTP screen
+    private String pendingEmail;
+    private String pendingPassword;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -116,7 +123,7 @@ public class SignupActivity extends AppCompatActivity {
             });
         }
 
-        // Sign In link redirection
+        // Sign In link
         if (loginBtn != null) {
             loginBtn.setOnClickListener(v -> {
                 startActivity(new Intent(SignupActivity.this, LoginActivity.class));
@@ -124,77 +131,105 @@ public class SignupActivity extends AppCompatActivity {
             });
         }
 
-        // Create Account Action
+        // Create Account — triggers OTP flow
         if (signupBtn != null) {
             signupBtn.setOnClickListener(v -> handleSignup());
         }
     }
 
+    // ──────────────────────────────────────────────────────────────────────────
+    // STEP 1 — Validate fields → Send OTP
+    // ──────────────────────────────────────────────────────────────────────────
+
     private void handleSignup() {
-        String email = signupEmail.getText().toString().trim();
-        String password = signupPassword.getText().toString().trim();
+        String email           = signupEmail.getText().toString().trim();
+        String password        = signupPassword.getText().toString().trim();
         String confirmPassword = signupConfirmPassword.getText().toString().trim();
 
-        // 1. Email Validation
+        // Email validation
         if (email.isEmpty()) {
             signupEmail.setError("Email address is required");
             signupEmail.requestFocus();
             return;
         }
-
         if (!email.contains("@") || !email.contains(".")) {
             signupEmail.setError("Please enter a valid email address");
             signupEmail.requestFocus();
             return;
         }
 
-        // 2. Password Validation
+        // Password validation
         if (password.isEmpty()) {
             signupPassword.setError("Password is required");
             signupPassword.requestFocus();
             return;
         }
-
         if (password.length() < 6) {
             signupPassword.setError("Password must be at least 6 characters long");
             signupPassword.requestFocus();
             return;
         }
 
-        // 3. Confirm Password Validation
+        // Confirm password validation
         if (confirmPassword.isEmpty()) {
             signupConfirmPassword.setError("Please confirm your password");
             signupConfirmPassword.requestFocus();
             return;
         }
-
         if (!password.equals(confirmPassword)) {
             signupConfirmPassword.setError("Passwords do not match");
             signupConfirmPassword.requestFocus();
             return;
         }
 
-        // Prevent multiple simultaneous submissions
-        showLoading(true);
+        // Stash for use after OTP succeeds
+        pendingEmail    = email;
+        pendingPassword = password;
 
-        // 4. Supabase & Firebase Registration
-        SupabaseAuthHelper.signUp(email, password, "PATIENT", new SupabaseAuthHelper.AuthCallback() {
-            @Override
-            public void onSuccess(@NonNull SupabaseAuthHelper.AuthResult result) {
-                completeFirebaseAndFirestoreSignup(email, password, result);
-            }
+        // EmailOtpActivity auto-sends the OTP on open — just launch it
+        Intent otpIntent = new Intent(SignupActivity.this, EmailOtpActivity.class);
+        otpIntent.putExtra(EmailOtpActivity.EXTRA_EMAIL, email);
+        otpIntent.putExtra(EmailOtpActivity.EXTRA_PURPOSE, "REGISTER");
+        startActivityForResult(otpIntent, REQUEST_OTP);
+    }
 
-            @Override
-            public void onFailure(@NonNull String errorMessage, boolean isDuplicateEmail) {
-                if (isDuplicateEmail) {
-                    showLoading(false);
-                    Toast.makeText(SignupActivity.this, "An account with this email address already exists. Please sign in instead.", Toast.LENGTH_LONG).show();
-                } else {
-                    // If Supabase encountered network issue, proceed with Firebase creation
-                    completeFirebaseAndFirestoreSignup(email, password, null);
+    // ──────────────────────────────────────────────────────────────────────────
+    // STEP 2 — OTP verified → Proceed with account creation
+    // ──────────────────────────────────────────────────────────────────────────
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == REQUEST_OTP) {
+            if (resultCode == RESULT_OK) {
+                // Email verified — now create accounts
+                if (pendingEmail != null && pendingPassword != null) {
+                    showLoading(true);
+                    SupabaseAuthHelper.signUp(pendingEmail, pendingPassword, "PATIENT", new SupabaseAuthHelper.AuthCallback() {
+                        @Override
+                        public void onSuccess(@NonNull SupabaseAuthHelper.AuthResult result) {
+                            completeFirebaseAndFirestoreSignup(pendingEmail, pendingPassword, result);
+                        }
+
+                        @Override
+                        public void onFailure(@NonNull String errorMessage, boolean isDuplicateEmail) {
+                            if (isDuplicateEmail) {
+                                showLoading(false);
+                                Toast.makeText(SignupActivity.this,
+                                        "An account with this email address already exists. Please sign in instead.",
+                                        Toast.LENGTH_LONG).show();
+                            } else {
+                                completeFirebaseAndFirestoreSignup(pendingEmail, pendingPassword, null);
+                            }
+                        }
+                    });
                 }
+            } else {
+                // User cancelled or failed OTP — stay on signup
+                Toast.makeText(this, "Email verification cancelled. Please try again.", Toast.LENGTH_SHORT).show();
             }
-        });
+        }
     }
 
     private void completeFirebaseAndFirestoreSignup(String email, String password, SupabaseAuthHelper.AuthResult supabaseResult) {
@@ -207,7 +242,6 @@ public class SignupActivity extends AppCompatActivity {
 
                         String patientId = "MLC" + uid.substring(0, Math.min(uid.length(), 8)).toUpperCase();
 
-                        // 5. Build Active Patient Profile (Email verified automatically)
                         Map<String, Object> userData = new HashMap<>();
                         userData.put("patientId", patientId);
                         userData.put("email", email);
@@ -222,7 +256,7 @@ public class SignupActivity extends AppCompatActivity {
 
                         db.collection("users").document(uid).set(userData)
                                 .addOnCompleteListener(dbTask -> {
-                                    // 6. Organization member entry
+                                    // Organization member entry
                                     String memberId = "member_" + uid;
                                     Map<String, Object> memberData = new HashMap<>();
                                     memberData.put("id", memberId);
@@ -236,12 +270,10 @@ public class SignupActivity extends AppCompatActivity {
 
                                     db.collection("organization_members").document(memberId).set(memberData);
 
-                                    // Save Supabase credentials if available
                                     if (supabaseResult != null && supabaseResult.sessionAvailable) {
-                                        sessionManager.saveSupabaseSession(supabaseResult.accessToken, supabaseResult.userId);
+                                        sessionManager.saveSupabaseSession(supabaseResult.accessToken, supabaseResult.refreshToken, supabaseResult.userId);
                                     }
 
-                                    // 7. Check session availability
                                     boolean hasValidSession = (supabaseResult != null && supabaseResult.sessionAvailable)
                                             || auth.getCurrentUser() != null;
 
@@ -261,7 +293,6 @@ public class SignupActivity extends AppCompatActivity {
                                         return;
                                     }
 
-                                    // Establish authenticated patient session
                                     sessionManager.createLoginSession(
                                             email,
                                             RolePermissionManager.ROLE_PATIENT,
@@ -274,13 +305,14 @@ public class SignupActivity extends AppCompatActivity {
                                             OrganizationRepository.DEFAULT_ORG_ID,
                                             uid, email, "PATIENT",
                                             "SIGNUP_SUCCESS", "AUTH", uid,
-                                            "New patient account created directly: " + email
+                                            "New patient account created with OTP verification: " + email
                                     );
 
                                     showLoading(false);
-                                    Toast.makeText(SignupActivity.this, "Account created successfully! Welcome to MediLinkChain.", Toast.LENGTH_SHORT).show();
+                                    Toast.makeText(SignupActivity.this,
+                                            "Account created successfully! Welcome to MediLinkChain.",
+                                            Toast.LENGTH_SHORT).show();
 
-                                    // Direct navigation to profile completion / patient dashboard
                                     Intent intent = new Intent(SignupActivity.this, CompleteProfileActivity.class);
                                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                                     startActivity(intent);
@@ -290,7 +322,9 @@ public class SignupActivity extends AppCompatActivity {
                         showLoading(false);
                         Exception exp = task.getException();
                         if (exp instanceof FirebaseAuthUserCollisionException) {
-                            Toast.makeText(SignupActivity.this, "An account with this email address already exists. Please sign in instead.", Toast.LENGTH_LONG).show();
+                            Toast.makeText(SignupActivity.this,
+                                    "An account with this email address already exists. Please sign in instead.",
+                                    Toast.LENGTH_LONG).show();
                         } else {
                             String error = exp != null ? exp.getMessage() : "Registration failed";
                             Toast.makeText(SignupActivity.this, "Error: " + error, Toast.LENGTH_LONG).show();

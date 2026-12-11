@@ -85,7 +85,22 @@ public class DoctorVerificationStatusActivity extends AppCompatActivity {
 
                         if ("APPROVED".equalsIgnoreCase(vStatus)) {
                             Toast.makeText(DoctorVerificationStatusActivity.this, "Your registration has been approved!", Toast.LENGTH_LONG).show();
-                            sessionManager.createLoginSession(currentUser.getEmail(), "doctor");
+                            String docName = documentSnapshot.getString("fullName");
+                            if (docName == null || docName.isEmpty()) docName = documentSnapshot.getString("name");
+                            String orgId = documentSnapshot.getString("organizationId");
+                            String hospCode = documentSnapshot.getString("hospitalCode");
+                            sessionManager.createLoginSession(
+                                    currentUser.getEmail(),
+                                    docName != null ? docName : "",
+                                    RolePermissionManager.ROLE_DOCTOR,
+                                    orgId != null && !orgId.isEmpty() ? orgId : OrganizationRepository.DEFAULT_ORG_ID,
+                                    hospital != null ? hospital : "",
+                                    hospCode != null ? hospCode : "",
+                                    false,
+                                    regId != null ? regId : "",
+                                    "ACTIVE",
+                                    "APPROVED"
+                            );
                             Intent intent = new Intent(DoctorVerificationStatusActivity.this, DoctorDashboardActivity.class);
                             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                             startActivity(intent);

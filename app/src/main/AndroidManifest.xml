@@ -21,6 +21,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <application
+        android:name=".MediLinkChainApp"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -175,6 +176,12 @@
         <activity
             android:name=".MedicalRecordActivity"
             android:exported="false" />
+        <!-- EMAIL OTP VERIFICATION SCREEN -->
+        <activity
+            android:name=".EmailOtpActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
         <!-- EMAIL VERIFICATION & PASSWORD RECOVERY ACTIVITIES -->
         <activity
             android:name=".EmailVerificationActivity"

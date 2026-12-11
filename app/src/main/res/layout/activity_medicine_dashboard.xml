@@ -43,16 +43,16 @@
 
             <ImageView
                 android:id="@+id/refreshBtn"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
+                android:contentDescription="Refresh medicines"
                 android:focusable="true"
-                android:padding="8dp"
-                android:src="@drawable/ic_search"
-                android:visibility="gone"
+                android:padding="12dp"
+                android:src="@drawable/ic_refresh"
                 app:tint="@color/colorMedicalBlue" />
 
         </RelativeLayout>

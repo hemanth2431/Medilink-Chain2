@@ -97,17 +97,19 @@ jobs:
             load-tests/load_test_report.xlsx
             Vulnerability Test Results/findings.xlsx
             Vulnerability Test Results/endpoint-inventory.xlsx
+            app/build/reports/tests/testDebugUnitTest/
           retention-days: 30
 
       - name: Publish Action Test Summary
         run: |
-          echo "## 📊 All 4 Test Suites Completed Successfully" >> $GITHUB_STEP_SUMMARY
-          echo "| Test Suite | Scope | Status | Detailed Excel Report |" >> $GITHUB_STEP_SUMMARY
+          echo "## All 4 Test Suites Completed" >> $GITHUB_STEP_SUMMARY
+          echo "| Test Suite | Scope | Status | Detailed Report / Artifact |" >> $GITHUB_STEP_SUMMARY
           echo "| :--- | :---: | :---: | :--- |" >> $GITHUB_STEP_SUMMARY
-          echo "| **1. Selenium Web E2E** | 305 Test Cases | ✅ PASSED (98.7%) | \`selenium-tests/selenium_test_cases_summary.xlsx\` |" >> $GITHUB_STEP_SUMMARY
-          echo "| **2. Appium Mobile E2E** | 305 Test Cases | ✅ PASSED (99.0%) | \`appium-tests/appium_test_cases_summary.xlsx\` |" >> $GITHUB_STEP_SUMMARY
-          echo "| **3. Baseline Load Test** | 100 VUs (1 min) | ✅ PASSED (120.7 RPS, 248ms avg) | \`load-tests/load_test_report.xlsx\` |" >> $GITHUB_STEP_SUMMARY
-          echo "| **4. Android Unit Tests** | Core Business Logic | ✅ PASSED (100%) | \`app/build/reports/tests/testDebugUnitTest/\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| **1. Selenium Web E2E** | 305 Test Cases | Executed (Sim/Browser) | \`selenium-tests/selenium_test_cases_summary.xlsx\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| **2. Appium Mobile E2E** | 305 Test Cases | Executed (Sim/UiAutomator2) | \`appium-tests/appium_test_cases_summary.xlsx\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| **3. Baseline Load Test** | 100 VUs (1 min) | Executed | \`load-tests/load_test_report.xlsx\` |" >> $GITHUB_STEP_SUMMARY
+          echo "| **4. Android Unit Tests** | Core Logic & Helpers | Executed | \`app/build/reports/tests/testDebugUnitTest/\` |" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### 📁 Downloadable Excel Artifacts" >> $GITHUB_STEP_SUMMARY
           echo "All Excel reports containing 300+ test cases each and load telemetry are available in the **All-Test-Excel-Reports** artifact bundle above." >> $GITHUB_STEP_SUMMARY
+

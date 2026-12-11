@@ -107,7 +107,7 @@
                     android:layout_height="match_parent"
                     android:layout_marginStart="8dp"
                     android:background="@null"
-                    android:hint="Search by doctor name, reg ID or hospital..."
+                    android:hint="Search by name, email, reg ID or hospital..."
                     android:textColor="@color/colorTextDark"
                     android:textColorHint="@color/colorTextDarkMuted"
                     android:textSize="13sp"

@@ -89,6 +89,11 @@ public class HealthAssessmentResultActivity extends AppCompatActivity {
         btnSaveAssessment = findViewById(R.id.btnSaveAssessment);
 
         backBtn.setOnClickListener(v -> finish());
+        View historyBtn = findViewById(R.id.shareBtn);
+        if (historyBtn != null) {
+            historyBtn.setOnClickListener(v ->
+                    startActivity(new Intent(HealthAssessmentResultActivity.this, HealthAssessmentHistoryActivity.class)));
+        }
         btnSaveAssessment.setOnClickListener(v -> saveAssessment());
     }
 

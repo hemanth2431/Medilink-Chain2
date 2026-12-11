@@ -7,12 +7,14 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.core.view.GravityCompat;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -32,8 +34,12 @@ public class DashboardActivity extends AppCompatActivity {
     ImageView notificationBtn;
 
     TextView userNameTextView;
+    TextView drawerUserName;
+    TextView drawerPatientId;
     BottomNavigationView bottomNavigationView;
     DrawerLayout drawerLayout;
+    private String loadedPatientName = "Patient";
+    private String loadedPatientId = "";
 
     FirebaseAuth auth;
     FirebaseFirestore db;
@@ -63,8 +69,22 @@ public class DashboardActivity extends AppCompatActivity {
             notificationBtn = findViewById(R.id.notificationBtn);
 
             userNameTextView = findViewById(R.id.userNameTextView);
+            drawerUserName = findViewById(R.id.drawerUserName);
+            drawerPatientId = findViewById(R.id.drawerPatientId);
             bottomNavigationView = findViewById(R.id.bottomNavigationView);
             drawerLayout = findViewById(R.id.drawerLayout);
+
+            getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+                @Override
+                public void handleOnBackPressed() {
+                    if (drawerLayout != null && drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                        drawerLayout.closeDrawer(GravityCompat.START);
+                    } else {
+                        setEnabled(false);
+                        getOnBackPressedDispatcher().onBackPressed();
+                    }
+                }
+            });
 
             // Session isolation & verification check
             FirebaseUser currentUser = auth.getCurrentUser();
@@ -94,25 +114,39 @@ public class DashboardActivity extends AppCompatActivity {
             // Mandatory email verification gating is removed: Patients directly access Dashboard
             if (currentUser != null) {
                 String email = currentUser.getEmail();
-                if (email != null && userNameTextView != null) {
+                String patientId = currentUser.getUid();
+                loadedPatientId = "MLC" + patientId.substring(0, Math.min(patientId.length(), 8)).toUpperCase();
+                if (drawerPatientId != null) {
+                    drawerPatientId.setText("Patient ID: " + loadedPatientId);
+                }
+
+                if (email != null) {
                     String nameFallback = email.split("@")[0];
                     if (nameFallback.length() > 0) {
                         nameFallback = nameFallback.substring(0, 1).toUpperCase() + nameFallback.substring(1);
                     }
-                    userNameTextView.setText(nameFallback);
+                    loadedPatientName = nameFallback;
+                    if (userNameTextView != null) userNameTextView.setText(nameFallback);
+                    if (drawerUserName != null) drawerUserName.setText(nameFallback);
                 }
                 
-                // Dynamic Firebase Integration: Fetch user's name
-                String patientId = currentUser.getUid();
-                
-                // Get name from profile
+                // Dynamic Firebase Integration: Fetch user's name and Patient ID
                 profileListener = db.collection("users").document(patientId)
                         .addSnapshotListener((doc, err) -> {
                             if (err != null) return;
-                            if (doc != null && doc.exists() && userNameTextView != null) {
+                            if (doc != null && doc.exists()) {
                                 String name = doc.getString("fullName");
                                 if (name != null && !name.isEmpty()) {
-                                    userNameTextView.setText(name);
+                                    loadedPatientName = name;
+                                    if (userNameTextView != null) userNameTextView.setText(name);
+                                    if (drawerUserName != null) drawerUserName.setText(name);
+                                }
+                                String storedId = doc.getString("patientId");
+                                if (storedId != null && !storedId.trim().isEmpty()) {
+                                    loadedPatientId = storedId.trim();
+                                    if (drawerPatientId != null) {
+                                        drawerPatientId.setText("Patient ID: " + loadedPatientId);
+                                    }
                                 }
                             }
                         });
@@ -204,6 +238,11 @@ public class DashboardActivity extends AppCompatActivity {
                 });
             }
 
+            // Notification button action
+            if (notificationBtn != null) {
+                notificationBtn.setOnClickListener(v -> showNotificationsDialog());
+            }
+
             // Drawer and Menu actions
             if (menuBtn != null && drawerLayout != null) {
                 menuBtn.setOnClickListener(v -> drawerLayout.openDrawer(GravityCompat.START));
@@ -246,13 +285,19 @@ public class DashboardActivity extends AppCompatActivity {
                         if (itemId == R.id.nav_dashboard) {
                             return true;
                         } else if (itemId == R.id.nav_records) {
-                            startActivity(new Intent(DashboardActivity.this, ViewRecordsActivity.class));
+                            Intent navIntent = new Intent(DashboardActivity.this, ViewRecordsActivity.class);
+                            navIntent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                            startActivity(navIntent);
                             return true;
                         } else if (itemId == R.id.nav_hospitals) {
-                            startActivity(new Intent(DashboardActivity.this, HospitalActivity.class));
+                            Intent navIntent = new Intent(DashboardActivity.this, HospitalActivity.class);
+                            navIntent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                            startActivity(navIntent);
                             return true;
                         } else if (itemId == R.id.nav_profile) {
-                            startActivity(new Intent(DashboardActivity.this, ProfileActivity.class));
+                            Intent navIntent = new Intent(DashboardActivity.this, ProfileActivity.class);
+                            navIntent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                            startActivity(navIntent);
                             return true;
                         }
                     } catch (Exception e) {
@@ -265,6 +310,29 @@ public class DashboardActivity extends AppCompatActivity {
             Log.e("DashboardActivity", "Fatal error in onCreate: " + e.getMessage(), e);
             Toast.makeText(this, "Error starting dashboard, resetting session...", Toast.LENGTH_LONG).show();
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (bottomNavigationView != null) {
+            bottomNavigationView.setSelectedItemId(R.id.nav_dashboard);
+        }
+    }
+
+    private void showNotificationsDialog() {
+        String idDisplay = !loadedPatientId.isEmpty() ? loadedPatientId : "Assigned on QR view";
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("MediLinkChain Status")
+                .setMessage("Patient: " + loadedPatientName + "\n"
+                        + "MediLink ID: " + idDisplay + "\n\n"
+                        + "• Emergency QR Card: Ready\n"
+                        + "• Cloud Record Vault: Active\n"
+                        + "• Medication Reminders: Managed in Medicine Management")
+                .setPositiveButton("Open Reminders", (d, w) ->
+                        startActivity(new Intent(DashboardActivity.this, MedicineDashboardActivity.class)))
+                .setNegativeButton("Close", null)
+                .show();
     }
 
     @Override

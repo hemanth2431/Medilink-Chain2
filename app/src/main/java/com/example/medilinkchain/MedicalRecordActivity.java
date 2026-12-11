@@ -3,12 +3,14 @@ package com.example.medilinkchain;
 import android.app.Activity;
 import android.app.DatePickerDialog;
 import android.content.Intent;
+import android.content.res.AssetFileDescriptor;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.OpenableColumns;
 import android.util.Log;
 import android.view.View;
+import android.webkit.MimeTypeMap;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.EditText;
@@ -23,6 +25,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -161,15 +164,16 @@ public class MedicalRecordActivity extends AppCompatActivity {
         getFileMetadata(uri);
 
         String lowerName = selectedFileName.toLowerCase(Locale.ROOT);
-        String mimeType = getContentResolver().getType(uri);
+        String mimeType = resolveMimeType(uri, selectedFileName);
 
-        boolean isPdf = lowerName.endsWith(".pdf") || (mimeType != null && mimeType.contains("pdf"));
-        boolean isJpg = lowerName.endsWith(".jpg") || lowerName.endsWith(".jpeg") || (mimeType != null && (mimeType.contains("jpeg") || mimeType.contains("jpg")));
-        boolean isPng = lowerName.endsWith(".png") || (mimeType != null && mimeType.contains("png"));
+        boolean isPdf = lowerName.endsWith(".pdf") || "application/pdf".equalsIgnoreCase(mimeType);
+        boolean isJpg = lowerName.endsWith(".jpg") || lowerName.endsWith(".jpeg")
+                || "image/jpeg".equalsIgnoreCase(mimeType) || "image/jpg".equalsIgnoreCase(mimeType);
+        boolean isPng = lowerName.endsWith(".png") || "image/png".equalsIgnoreCase(mimeType);
 
         if (!isPdf && !isJpg && !isPng) {
             clearSelectedFile();
-            Toast.makeText(this, "File type not supported. Please select PDF, JPG, or PNG.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "File type not supported. Please select PDF, JPG, JPEG, or PNG.", Toast.LENGTH_LONG).show();
             return;
         }
 
@@ -190,12 +194,16 @@ public class MedicalRecordActivity extends AppCompatActivity {
             fileIconText.setText("🖼");
         }
 
-        double sizeInMb = (double) selectedFileSizeBytes / (1024 * 1024);
-        if (sizeInMb >= 0.1) {
-            formattedFileSize = String.format(Locale.getDefault(), "%.1f MB", sizeInMb);
+        if (selectedFileSizeBytes > 0) {
+            double sizeInMb = (double) selectedFileSizeBytes / (1024 * 1024);
+            if (sizeInMb >= 0.1) {
+                formattedFileSize = String.format(Locale.getDefault(), "%.1f MB", sizeInMb);
+            } else {
+                long sizeInKb = Math.max(1, selectedFileSizeBytes / 1024);
+                formattedFileSize = sizeInKb + " KB";
+            }
         } else {
-            long sizeInKb = selectedFileSizeBytes / 1024;
-            formattedFileSize = sizeInKb + " KB";
+            formattedFileSize = "Ready";
         }
 
         fileNameText.setText(selectedFileName);
@@ -205,16 +213,36 @@ public class MedicalRecordActivity extends AppCompatActivity {
         btnAddFile.setVisibility(View.GONE);
     }
 
+    private String resolveMimeType(Uri uri, String fileName) {
+        String mime = getContentResolver().getType(uri);
+        if (mime != null && !mime.trim().isEmpty() && !"*/*".equals(mime) && !"application/octet-stream".equalsIgnoreCase(mime)) {
+            if ("image/jpg".equalsIgnoreCase(mime)) return "image/jpeg";
+            return mime.toLowerCase(Locale.ROOT);
+        }
+        if (fileName != null && fileName.contains(".")) {
+            String ext = fileName.substring(fileName.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT);
+            String guessed = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext);
+            if (guessed != null) return guessed.toLowerCase(Locale.ROOT);
+            if ("pdf".equals(ext)) return "application/pdf";
+            if ("png".equals(ext)) return "image/png";
+            if ("jpg".equals(ext) || "jpeg".equals(ext)) return "image/jpeg";
+        }
+        return "";
+    }
+
     private void getFileMetadata(Uri uri) {
-        Cursor cursor = getContentResolver().query(uri, null, null, null, null);
+        selectedFileName = "";
+        selectedFileSizeBytes = 0;
+        Cursor cursor = null;
         try {
+            cursor = getContentResolver().query(uri, null, null, null, null);
             if (cursor != null && cursor.moveToFirst()) {
                 int nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
                 int sizeIndex = cursor.getColumnIndex(OpenableColumns.SIZE);
                 if (nameIndex != -1) {
                     selectedFileName = cursor.getString(nameIndex);
                 }
-                if (sizeIndex != -1) {
+                if (sizeIndex != -1 && !cursor.isNull(sizeIndex)) {
                     selectedFileSizeBytes = cursor.getLong(sizeIndex);
                 }
             }
@@ -224,6 +252,14 @@ public class MedicalRecordActivity extends AppCompatActivity {
             if (cursor != null) {
                 cursor.close();
             }
+        }
+
+        if (selectedFileSizeBytes <= 0) {
+            try (AssetFileDescriptor afd = getContentResolver().openAssetFileDescriptor(uri, "r")) {
+                if (afd != null && afd.getLength() > 0) {
+                    selectedFileSizeBytes = afd.getLength();
+                }
+            } catch (Exception ignored) {}
         }
 
         if (selectedFileName == null || selectedFileName.isEmpty()) {
@@ -287,36 +323,29 @@ public class MedicalRecordActivity extends AppCompatActivity {
      * for storage access. Ensure the Supabase bucket policy allows the 'anon' role.
      */
     private void uploadFileToSupabase(String firebaseUID, String recordType, String dateOfRecord, String hospitalClinic, String description) {
-        // Determine MIME type
-        String mimeType = getContentResolver().getType(selectedFileUri);
-        if (mimeType == null || mimeType.isEmpty()) {
+        String mimeType = resolveMimeType(selectedFileUri, selectedFileName);
+        if (mimeType.isEmpty()) {
             if ("PDF".equalsIgnoreCase(selectedFileType)) mimeType = "application/pdf";
             else if ("PNG".equalsIgnoreCase(selectedFileType)) mimeType = "image/png";
             else mimeType = "image/jpeg";
         }
 
-        // Reject unsupported MIME types
-        if (!mimeType.equals("application/pdf")
-                && !mimeType.equals("image/jpeg")
-                && !mimeType.equals("image/png")
-                && !mimeType.contains("jpeg")
-                && !mimeType.contains("png")
-                && !mimeType.contains("pdf")) {
-            Toast.makeText(this, "File type not supported. Please select PDF, JPG, or PNG.", Toast.LENGTH_LONG).show();
+        if (!"application/pdf".equals(mimeType)
+                && !"image/jpeg".equals(mimeType)
+                && !"image/png".equals(mimeType)) {
+            Toast.makeText(this, "File type not supported. Please select PDF, JPG, JPEG, or PNG.", Toast.LENGTH_LONG).show();
             return;
         }
 
-        // Reject oversized files
         if (selectedFileSizeBytes > SupabaseConfig.MAX_FILE_SIZE_BYTES) {
             Toast.makeText(this, "File size exceeds 10 MB limit.", Toast.LENGTH_LONG).show();
             return;
         }
 
         Log.d(TAG, "=== SUPABASE STORAGE UPLOAD START ===");
-        Log.d(TAG, "Firebase UID: " + firebaseUID);
+        Log.d(TAG, "Patient UID: " + firebaseUID);
         Log.d(TAG, "File: " + selectedFileName + " (" + selectedFileSizeBytes + " bytes, " + mimeType + ")");
 
-        // Show progress UI
         progressLayout.setVisibility(View.VISIBLE);
         uploadProgressBar.setProgress(0);
         progressPercentageText.setText("Preparing upload...");
@@ -341,9 +370,9 @@ public class MedicalRecordActivity extends AppCompatActivity {
 
                     @Override
                     public void onSuccess(String fileUrl, String storagePath) {
-                        Log.d(TAG, "Upload SUCCESS. Saving to Firestore. Path: " + storagePath + " URL: " + fileUrl);
+                        Log.d(TAG, "Upload SUCCESS. Saving metadata. Path: " + storagePath);
                         progressPercentageText.setText("Saving record...");
-                        saveToFirestore(firebaseUID, recordType, dateOfRecord, hospitalClinic, description, fileUrl, storagePath);
+                        persistMedicalRecordMetadata(firebaseUID, recordType, dateOfRecord, hospitalClinic, description, fileUrl, storagePath);
                     }
 
                     @Override
@@ -352,23 +381,63 @@ public class MedicalRecordActivity extends AppCompatActivity {
                         progressLayout.setVisibility(View.GONE);
                         saveBtn.setEnabled(true);
                         btnAddFile.setEnabled(true);
-                        Toast.makeText(MedicalRecordActivity.this, errorMessage, Toast.LENGTH_LONG).show();
+                        showUploadErrorDialog(errorMessage);
                     }
                 }
         );
+    }
+
+    private void persistMedicalRecordMetadata(String patientId, String recordType, String dateOfRecord, String hospitalClinic, String description, String fileUrl, String storagePath) {
+        SessionManager sm = new SessionManager(this);
+        String orgId = sm.getOrgId();
+
+        // Sync to Supabase public.medical_records when Supabase session is active
+        if (!sm.getSupabaseToken().isEmpty()) {
+            SupabaseStorageHelper.saveMedicalRecordMetadata(
+                    this,
+                    patientId,
+                    orgId,
+                    recordType,
+                    selectedFileName,
+                    dateOfRecord,
+                    hospitalClinic,
+                    description,
+                    selectedFileName,
+                    selectedFileType,
+                    formattedFileSize,
+                    fileUrl,
+                    storagePath,
+                    new SupabaseStorageHelper.DbInsertCallback() {
+                        @Override
+                        public void onSuccess() {
+                            saveToFirestore(patientId, recordType, dateOfRecord, hospitalClinic, description, fileUrl, storagePath);
+                        }
+
+                        @Override
+                        public void onFailure(String errorMessage) {
+                            Log.w(TAG, "Supabase medical_records insert notice: " + errorMessage);
+                            // Still save to Firestore so patient timeline remains consistent; clean orphan only if both DBs fail
+                            saveToFirestore(patientId, recordType, dateOfRecord, hospitalClinic, description, fileUrl, storagePath);
+                        }
+                    }
+            );
+        } else {
+            saveToFirestore(patientId, recordType, dateOfRecord, hospitalClinic, description, fileUrl, storagePath);
+        }
     }
 
     private void saveToFirestore(String patientId, String recordType, String dateOfRecord, String hospitalClinic, String description, String fileUrl, String storagePath) {
         Map<String, Object> data = new HashMap<>();
         data.put("patientId", patientId);
         data.put("recordType", recordType);
+        data.put("recordTitle", selectedFileName);
         data.put("dateOfRecord", dateOfRecord);
         data.put("hospitalClinic", hospitalClinic);
         data.put("description", description);
         data.put("fileName", selectedFileName);
         data.put("fileType", selectedFileType);
         data.put("fileSize", formattedFileSize);
-        data.put("fileUrl", fileUrl);
+        data.put("fileUrl", fileUrl != null ? fileUrl : "");
         data.put("storagePath", storagePath);
         data.put("createdAt", new Date());
 
@@ -385,17 +454,25 @@ public class MedicalRecordActivity extends AppCompatActivity {
                     progressLayout.setVisibility(View.GONE);
                     Toast.makeText(MedicalRecordActivity.this, "Medical record uploaded successfully.", Toast.LENGTH_SHORT).show();
 
-                    // Open ViewRecordsActivity to see updated list
                     Intent intent = new Intent(MedicalRecordActivity.this, ViewRecordsActivity.class);
                     startActivity(intent);
                     finish();
                 })
                 .addOnFailureListener(e -> {
-                    Log.e(TAG, "Firestore write failed", e);
+                    Log.e(TAG, "Database write failed — cleaning up orphan storage file: " + storagePath, e);
+                    SupabaseStorageHelper.deleteFile(MedicalRecordActivity.this, storagePath, null);
                     progressLayout.setVisibility(View.GONE);
                     saveBtn.setEnabled(true);
                     btnAddFile.setEnabled(true);
-                    Toast.makeText(MedicalRecordActivity.this, "Failed to save record metadata: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    showUploadErrorDialog("Database save failed after upload (orphan file cleaned up): " + e.getMessage());
                 });
+    }
+
+    private void showUploadErrorDialog(String message) {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("Medical Record Upload Failed")
+                .setMessage(message)
+                .setPositiveButton("OK", null)
+                .show();
     }
 }

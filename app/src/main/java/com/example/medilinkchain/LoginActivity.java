@@ -8,6 +8,7 @@ import android.text.InputType;
 import android.transition.AutoTransition;
 import android.transition.TransitionManager;
 import android.util.Log;
+import android.util.Patterns;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -48,6 +49,18 @@ import java.util.Locale;
 public class LoginActivity extends AppCompatActivity {
 
     private static final String TAG = "LoginActivity";
+
+    // OTP request codes
+    private static final int REQUEST_OTP_LOGIN    = 2001;
+    private static final int REQUEST_OTP_REGISTER = 2002;
+
+    // Pending state across OTP screen (login)
+    private String pendingUid;
+    private String pendingEmailForNav;
+
+    // Pending state across OTP screen (register)
+    private String pendingRegEmail;
+    private String pendingRegPassword;
 
     // Tab switcher views
     private LinearLayout tabSignIn, tabRegister;
@@ -287,6 +300,11 @@ public class LoginActivity extends AppCompatActivity {
             emailEditText.requestFocus();
             return;
         }
+        if (input.contains("@") && !Patterns.EMAIL_ADDRESS.matcher(input).matches()) {
+            emailEditText.setError("Please enter a valid email address (check for commas or spaces)");
+            emailEditText.requestFocus();
+            return;
+        }
         if (password.isEmpty()) {
             passwordEditText.setError("Password is required");
             passwordEditText.requestFocus();
@@ -298,35 +316,46 @@ public class LoginActivity extends AppCompatActivity {
         final String rawInput = input;
 
         if (!input.contains("@")) {
-            // Check if input matches an adminId in users collection
-            FirebaseFirestore.getInstance().collection("users")
-                    .whereEqualTo("adminId", rawInput.toUpperCase(Locale.ROOT))
+            // Resolve Admin ID or Doctor ID (doctorRegistrationId / doctorId) to its registered email
+            final String upperId = rawInput.toUpperCase(Locale.ROOT);
+            FirebaseFirestore db = FirebaseFirestore.getInstance();
+            db.collection("users")
+                    .whereEqualTo("adminId", upperId)
                     .limit(1)
                     .get()
                     .addOnSuccessListener(adminSnap -> {
-                        String targetEmail = null;
-                        if (adminSnap != null && !adminSnap.isEmpty()) {
-                            DocumentSnapshot d = adminSnap.getDocuments().get(0);
-                            targetEmail = d.getString("email");
-                            if (targetEmail == null || !targetEmail.contains("@")) {
-                                targetEmail = d.getString("authEmail");
-                            }
+                        String emailFound = extractAuthEmail(adminSnap);
+                        if (emailFound != null) {
+                            executeSignIn(emailFound, password, rawInput);
+                            return;
                         }
-                        if (targetEmail == null || !targetEmail.contains("@")) {
-                            if (rawInput.toUpperCase(Locale.ROOT).startsWith("DR") || rawInput.toUpperCase(Locale.ROOT).startsWith("DOC")) {
-                                targetEmail = rawInput.toLowerCase(Locale.ROOT) + "@doctor.medilinkchain.org";
-                            } else {
-                                targetEmail = rawInput.toLowerCase(Locale.ROOT) + "@admin.medilinkchain.org";
-                            }
-                        }
-                        executeSignIn(targetEmail, password, rawInput);
+                        db.collection("users")
+                                .whereEqualTo("doctorRegistrationId", upperId)
+                                .limit(1)
+                                .get()
+                                .addOnSuccessListener(docSnap -> {
+                                    String docEmail = extractAuthEmail(docSnap);
+                                    if (docEmail != null) {
+                                        executeSignIn(docEmail, password, rawInput);
+                                        return;
+                                    }
+                                    db.collection("users")
+                                            .whereEqualTo("doctorId", upperId)
+                                            .limit(1)
+                                            .get()
+                                            .addOnSuccessListener(docSnap2 -> {
+                                                String docEmail2 = extractAuthEmail(docSnap2);
+                                                if (docEmail2 != null) {
+                                                    executeSignIn(docEmail2, password, rawInput);
+                                                } else {
+                                                    executeSignIn(fallbackDomainEmail(rawInput), password, rawInput);
+                                                }
+                                            })
+                                            .addOnFailureListener(e -> executeSignIn(fallbackDomainEmail(rawInput), password, rawInput));
+                                })
+                                .addOnFailureListener(e -> executeSignIn(fallbackDomainEmail(rawInput), password, rawInput));
                     })
-                    .addOnFailureListener(e -> {
-                        String targetEmail = rawInput.toUpperCase(Locale.ROOT).startsWith("DR") || rawInput.toUpperCase(Locale.ROOT).startsWith("DOC")
-                                ? rawInput.toLowerCase(Locale.ROOT) + "@doctor.medilinkchain.org"
-                                : rawInput.toLowerCase(Locale.ROOT) + "@admin.medilinkchain.org";
-                        executeSignIn(targetEmail, password, rawInput);
-                    });
+                    .addOnFailureListener(e -> executeSignIn(fallbackDomainEmail(rawInput), password, rawInput));
             return;
         }
 
@@ -339,7 +368,7 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onSuccess(@NonNull SupabaseAuthHelper.AuthResult result) {
                 if (result.sessionAvailable) {
-                    sessionManager.saveSupabaseSession(result.accessToken, result.userId);
+                    sessionManager.saveSupabaseSession(result.accessToken, result.refreshToken, result.userId);
                 }
             }
 
@@ -353,8 +382,10 @@ public class LoginActivity extends AppCompatActivity {
             if (task.isSuccessful() && auth.getCurrentUser() != null) {
                 saveCredentials(rawInput, password);
                 String uid = auth.getCurrentUser().getUid();
-                // Identify role from backend
-                resolveRoleAndNavigate(uid, rawInput);
+                String otpTargetEmail = auth.getCurrentUser().getEmail() != null
+                        ? auth.getCurrentUser().getEmail()
+                        : effectiveAuthEmail;
+                launchLoginOtp(uid, otpTargetEmail, rawInput);
             } else if (!rawInput.contains("@")) {
                 // Try alternative domain in case prefix differed
                 String altEmail = effectiveAuthEmail.contains("@doctor")
@@ -365,7 +396,10 @@ public class LoginActivity extends AppCompatActivity {
                     if (altTask.isSuccessful() && auth.getCurrentUser() != null) {
                         saveCredentials(rawInput, password);
                         String uid = auth.getCurrentUser().getUid();
-                        resolveRoleAndNavigate(uid, rawInput);
+                        String otpTargetEmail = auth.getCurrentUser().getEmail() != null
+                                ? auth.getCurrentUser().getEmail()
+                                : altEmail;
+                        launchLoginOtp(uid, otpTargetEmail, rawInput);
                     } else {
                         showLoading(false, null, null);
                         Toast.makeText(this, "Invalid email or password. Please try again.", Toast.LENGTH_LONG).show();
@@ -477,25 +511,65 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         // Prevent repeated clicks / submissions
-        showLoading(true, "Creating Account...", "Securing identity credentials");
+        pendingRegEmail    = email;
+        pendingRegPassword = password;
 
-        // 4. Supabase & Firebase Registration
-        SupabaseAuthHelper.signUp(email, password, "PATIENT", new SupabaseAuthHelper.AuthCallback() {
-            @Override
-            public void onSuccess(@NonNull SupabaseAuthHelper.AuthResult result) {
-                completeFirebaseRegister(email, password, result);
-            }
+        Intent otpIntent = new Intent(LoginActivity.this, EmailOtpActivity.class);
+        otpIntent.putExtra(EmailOtpActivity.EXTRA_EMAIL, email);
+        otpIntent.putExtra(EmailOtpActivity.EXTRA_PURPOSE, "REGISTER");
+        startActivityForResult(otpIntent, REQUEST_OTP_REGISTER);
+    }
 
-            @Override
-            public void onFailure(@NonNull String errorMessage, boolean isDuplicateEmail) {
-                if (isDuplicateEmail) {
-                    showLoading(false, null, null);
-                    Toast.makeText(LoginActivity.this, "An account with this email address already exists. Please sign in instead.", Toast.LENGTH_LONG).show();
-                } else {
-                    completeFirebaseRegister(email, password, null);
-                }
+    private void launchLoginOtp(String uid, String otpEmail, String rawInput) {
+        showLoading(false, null, null);
+        pendingUid         = uid;
+        pendingEmailForNav = rawInput;
+
+        Intent otpIntent = new Intent(LoginActivity.this, EmailOtpActivity.class);
+        otpIntent.putExtra(EmailOtpActivity.EXTRA_EMAIL, otpEmail);
+        otpIntent.putExtra(EmailOtpActivity.EXTRA_PURPOSE, "LOGIN");
+        startActivityForResult(otpIntent, REQUEST_OTP_LOGIN);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == REQUEST_OTP_LOGIN) {
+            if (resultCode == RESULT_OK && pendingUid != null) {
+                showLoading(true, "Verified!", "Resolving portal & securing session");
+                resolveRoleAndNavigate(pendingUid, pendingEmailForNav);
+            } else {
+                auth.signOut();
+                sessionManager.logoutUser();
+                Toast.makeText(this, "Email verification cancelled. Please sign in again.", Toast.LENGTH_SHORT).show();
             }
-        });
+        } else if (requestCode == REQUEST_OTP_REGISTER) {
+            if (resultCode == RESULT_OK && pendingRegEmail != null && pendingRegPassword != null) {
+                showLoading(true, "Creating Account...", "Securing identity credentials");
+                final String regEmail    = pendingRegEmail;
+                final String regPassword = pendingRegPassword;
+
+                SupabaseAuthHelper.signUp(regEmail, regPassword, "PATIENT", new SupabaseAuthHelper.AuthCallback() {
+                    @Override
+                    public void onSuccess(@NonNull SupabaseAuthHelper.AuthResult result) {
+                        completeFirebaseRegister(regEmail, regPassword, result);
+                    }
+
+                    @Override
+                    public void onFailure(@NonNull String errorMessage, boolean isDuplicateEmail) {
+                        if (isDuplicateEmail) {
+                            showLoading(false, null, null);
+                            Toast.makeText(LoginActivity.this, "An account with this email address already exists. Please sign in instead.", Toast.LENGTH_LONG).show();
+                        } else {
+                            completeFirebaseRegister(regEmail, regPassword, null);
+                        }
+                    }
+                });
+            } else {
+                Toast.makeText(this, "Email verification cancelled. Please try again.", Toast.LENGTH_SHORT).show();
+            }
+        }
     }
 
     private void completeFirebaseRegister(String email, String password, SupabaseAuthHelper.AuthResult supabaseResult) {
@@ -537,7 +611,7 @@ public class LoginActivity extends AppCompatActivity {
                                     db.collection("organization_members").document(memberId).set(memberData);
 
                                     if (supabaseResult != null && supabaseResult.sessionAvailable) {
-                                        sessionManager.saveSupabaseSession(supabaseResult.accessToken, supabaseResult.userId);
+                                        sessionManager.saveSupabaseSession(supabaseResult.accessToken, supabaseResult.refreshToken, supabaseResult.userId);
                                     }
 
                                     // Check session availability
@@ -593,11 +667,12 @@ public class LoginActivity extends AppCompatActivity {
     // ──────────────────────────────────────────────────────────────────────────
 
     private void resolveRoleAndNavigate(String uid, String email) {
-        // Special Super Admin account detection (hidden internally)
+        // Special Super Admin account detection (after Firebase Auth + OTP succeeded)
         if (SuperAdminSetupHelper.SUPER_ADMIN_EMAIL.equalsIgnoreCase(email)
                 || "superadmin@medilinkchain.org".equalsIgnoreCase(email)
                 || "admin@medilinkchain.org".equalsIgnoreCase(email)
                 || "admin@medilink.com".equalsIgnoreCase(email)) {
+            SuperAdminSetupHelper.syncAuthenticatedSuperAdminProfile(uid, email);
             showLoading(false, null, null);
             navigateToPortal(uid, email, RolePermissionManager.ROLE_SUPER_ADMIN, "ACTIVE", OrganizationRepository.DEFAULT_ORG_ID, "MediLinkChain Global Network", "SUPER", true, null);
             return;
@@ -752,9 +827,17 @@ public class LoginActivity extends AppCompatActivity {
             } else {
                 auth.signOut();
                 sessionManager.logoutUser();
+                String blockMessage;
+                if ("DISABLED".equalsIgnoreCase(status)) {
+                    blockMessage = "Your doctor account has been suspended. Please contact your hospital administrator.";
+                } else if ("REJECTED".equalsIgnoreCase(verificationStatus)) {
+                    blockMessage = "Your doctor registration was rejected and cannot access the Doctor Portal.";
+                } else {
+                    blockMessage = "Your doctor account is currently PENDING approval by your administrator.";
+                }
                 new MaterialAlertDialogBuilder(this)
-                        .setTitle("Doctor Account Verification")
-                        .setMessage("Your doctor account has not been approved yet.")
+                        .setTitle("Doctor Portal Access Restricted")
+                        .setMessage(blockMessage)
                         .setPositiveButton("OK", null)
                         .show();
                 return;
@@ -781,6 +864,24 @@ public class LoginActivity extends AppCompatActivity {
     // ──────────────────────────────────────────────────────────────────────────
     // Helpers
     // ──────────────────────────────────────────────────────────────────────────
+
+    private String extractAuthEmail(com.google.firebase.firestore.QuerySnapshot snap) {
+        if (snap == null || snap.isEmpty()) return null;
+        DocumentSnapshot d = snap.getDocuments().get(0);
+        String targetEmail = d.getString("authEmail");
+        if (targetEmail == null || !targetEmail.contains("@")) {
+            targetEmail = d.getString("email");
+        }
+        return (targetEmail != null && targetEmail.contains("@")) ? targetEmail.trim() : null;
+    }
+
+    private String fallbackDomainEmail(String rawInput) {
+        String upper = rawInput.toUpperCase(Locale.ROOT);
+        if (upper.startsWith("DR") || upper.startsWith("DOC")) {
+            return rawInput.toLowerCase(Locale.ROOT) + "@doctor.medilinkchain.org";
+        }
+        return rawInput.toLowerCase(Locale.ROOT) + "@admin.medilinkchain.org";
+    }
 
     private String normaliseRole(String raw) {
         if (raw == null || raw.isEmpty()) return "PATIENT";

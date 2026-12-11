@@ -10,8 +10,15 @@ val localProps = Properties().apply {
     val f = rootProject.file("local.properties")
     if (f.exists()) load(f.inputStream())
 }
-val supabaseAnonKey: String = localProps.getProperty("SUPABASE_ANON_KEY", localProps.getProperty("supabase.publishable.key", "sb_publishable_rlpcxBn8tKCobSjYQJFrvw_p-U2ZzM8"))
+val rawSupabaseUrl: String = localProps.getProperty("SUPABASE_URL", localProps.getProperty("supabase.url", "https://jpnnsyatozetlgkwchuy.supabase.co")).trim().trimEnd('/')
+val supabaseUrl: String = listOf("/rest/v1", "/storage/v1", "/auth/v1", "/realtime/v1")
+    .fold(rawSupabaseUrl) { acc, suffix -> if (acc.endsWith(suffix, ignoreCase = true)) acc.dropLast(suffix.length) else acc }
+    .trimEnd('/')
+val supabaseAnonKey: String = localProps.getProperty("SUPABASE_ANON_KEY", localProps.getProperty("supabase.publishable.key", "sb_publishable_rlpcxBn8tKCobSjYQJFrvw_p-U2ZzM8")).trim()
 val mapsApiKey: String = localProps.getProperty("MAPS_API_KEY", localProps.getProperty("google.maps.key", "AIzaSyD3w1ZGMLz189GMwFFreuCYGqOh_Gsu4Qw"))
+val smtpUser: String = localProps.getProperty("SMTP_USER", "")
+val smtpPass: String = localProps.getProperty("SMTP_PASS", "")
+val resendApiKey: String = localProps.getProperty("RESEND_API_KEY", "")
 
 android {
     namespace = "com.example.medilinkchain"
@@ -28,12 +35,18 @@ android {
         testInstrumentationRunner =
             "androidx.test.runner.AndroidJUnitRunner"
 
-        // Inject Supabase anon key from local.properties into BuildConfig
+        // Inject Supabase URL and anon key from local.properties into BuildConfig
+        buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"$supabaseAnonKey\"")
 
         // Inject Google Maps API key into BuildConfig and Manifest placeholders
         buildConfigField("String", "MAPS_API_KEY", "\"$mapsApiKey\"")
         manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
+
+        // Inject Email OTP delivery settings from local.properties
+        buildConfigField("String", "SMTP_USER", "\"$smtpUser\"")
+        buildConfigField("String", "SMTP_PASS", "\"$smtpPass\"")
+        buildConfigField("String", "RESEND_API_KEY", "\"$resendApiKey\"")
     }
 
     buildTypes {
@@ -111,6 +124,5 @@ dependencies {
         "com.google.android.gms:play-services-location:21.0.1"
     )
 
-    // OpenStreetMap
-    implementation("org.osmdroid:osmdroid-android:6.1.20")
+    // OpenStreetMap removed — list-based hospital UI uses no embedded map
 }

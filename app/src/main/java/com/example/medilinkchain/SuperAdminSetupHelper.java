@@ -5,26 +5,27 @@ import android.util.Log;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.SetOptions;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
- * SuperAdminSetupHelper — Bootstraps the initial Super Admin account in Firebase Auth
- * and Firestore on first launch of the Super Admin portal.
+ * SuperAdminSetupHelper — Manages Super Admin identity metadata and Firestore profile synchronization.
  *
- * Security: Password is ONLY used for Firebase Auth account creation (one-time bootstrap).
- * After creation, login uses standard Firebase Auth signInWithEmailAndPassword.
- * The password is NOT stored anywhere in the app code permanently — it is the
- * initial temporary value that the admin should change after first login via Firebase.
+ * Security: No password is ever hardcoded or stored in application source code.
+ * Authentication uses Firebase Auth signInWithEmailAndPassword; once authenticated,
+ * this helper ensures the Super Admin's Firestore role records exist in profiles,
+ * organization_members, and users.
  */
 public class SuperAdminSetupHelper {
 
     private static final String TAG = "SuperAdminSetup";
 
-    public static final String SUPER_ADMIN_EMAIL = "hemanthreddy046@gmail.com";
-    private static final String SUPER_ADMIN_INITIAL_PASSWORD = "hemanth046@admin";
+    public static final String SUPER_ADMIN_EMAIL = "hemanthreddyp5046.sse@saveetha.com";
     public static final String SUPER_ADMIN_NAME = "Hemanth Reddy";
 
     public interface SetupCallback {
@@ -33,112 +34,76 @@ public class SuperAdminSetupHelper {
     }
 
     /**
-     * Idempotent bootstrap: creates Super Admin in Firebase Auth + Firestore if not already present.
+     * Checks Firestore for an active Super Admin profile and ensures the currently
+     * authenticated Super Admin user's role documents are synchronized.
      */
     public static void bootstrapIfNeeded(SetupCallback callback) {
-        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+        if (currentUser != null && currentUser.getEmail() != null
+                && SUPER_ADMIN_EMAIL.equalsIgnoreCase(currentUser.getEmail())) {
+            writeSuperAdminFirestoreProfile(currentUser.getUid(), currentUser.getEmail(), callback);
+            return;
+        }
 
-        // Check if super admin profile already exists in Firestore
-        db.collection("profiles")
+        FirebaseFirestore.getInstance().collection("profiles")
                 .whereEqualTo("role", "SUPER_ADMIN")
                 .whereEqualTo("email", SUPER_ADMIN_EMAIL)
                 .limit(1)
                 .get()
                 .addOnSuccessListener(querySnapshot -> {
-                    if (!querySnapshot.isEmpty()) {
-                        // Super Admin already exists — nothing to do
-                        Log.d(TAG, "Super Admin profile already exists in Firestore.");
-                        callback.onComplete(true, "Super Admin account already configured.");
-                        return;
+                    boolean exists = querySnapshot != null && !querySnapshot.isEmpty();
+                    if (callback != null) {
+                        callback.onComplete(exists, exists
+                                ? "Super Admin account configured."
+                                : "Super Admin profile will sync upon sign-in.");
                     }
-
-                    // Profile doesn't exist — try to create the Firebase Auth account
-                    createSuperAdminAuthAccount(callback);
                 })
                 .addOnFailureListener(e -> {
-                    Log.e(TAG, "Failed to check Super Admin profile: " + e.getMessage());
-                    // On network failure, fall through to attempt login — don't fail hard
-                    callback.onComplete(false, "Check failed, proceeding.");
-                });
-    }
-
-    private static void createSuperAdminAuthAccount(SetupCallback callback) {
-        FirebaseAuth auth = FirebaseAuth.getInstance();
-
-        // Try to create the Firebase Auth user
-        auth.createUserWithEmailAndPassword(SUPER_ADMIN_EMAIL, SUPER_ADMIN_INITIAL_PASSWORD)
-                .addOnCompleteListener(task -> {
-                    if (task.isSuccessful() && auth.getCurrentUser() != null) {
-                        // Account created successfully
-                        String uid = auth.getCurrentUser().getUid();
-                        Log.d(TAG, "Super Admin Firebase Auth account created: " + uid);
-                        writeSuperAdminFirestoreProfile(uid, callback);
-
-                        // Sign out — the admin will log in normally
-                        auth.signOut();
-
-                    } else {
-                        // Account likely already exists in Firebase Auth
-                        String error = (task.getException() != null)
-                                ? task.getException().getMessage() : "Unknown";
-
-                        if (error != null && (error.contains("already in use") || error.contains("email-already"))) {
-                            Log.d(TAG, "Super Admin Firebase Auth already exists. Syncing Firestore profile.");
-                            // Sign in to get the UID, write profile, then sign out
-                            auth.signInWithEmailAndPassword(SUPER_ADMIN_EMAIL, SUPER_ADMIN_INITIAL_PASSWORD)
-                                    .addOnCompleteListener(signInTask -> {
-                                        if (signInTask.isSuccessful() && auth.getCurrentUser() != null) {
-                                            String uid = auth.getCurrentUser().getUid();
-                                            writeSuperAdminFirestoreProfile(uid, callback);
-                                            auth.signOut();
-                                        } else {
-                                            // Could not sign in — profile creation will happen on first login
-                                            Log.w(TAG, "Could not sign in as Super Admin during bootstrap.");
-                                            callback.onComplete(true, "Super Admin auth exists.");
-                                        }
-                                    });
-                        } else {
-                            Log.e(TAG, "Failed to create Super Admin auth account: " + error);
-                            callback.onError("Bootstrap failed: " + error);
-                        }
+                    Log.w(TAG, "Super Admin profile lookup notice: " + e.getMessage());
+                    if (callback != null) {
+                        callback.onComplete(false, "Lookup deferred.");
                     }
                 });
     }
 
-    private static void writeSuperAdminFirestoreProfile(String uid, SetupCallback callback) {
+    /**
+     * Synchronizes SUPER_ADMIN role documents in Firestore for an already-authenticated user.
+     */
+    public static void syncAuthenticatedSuperAdminProfile(String uid, String email) {
+        if (uid == null || uid.isEmpty()) return;
+        String effectiveEmail = (email != null && !email.isEmpty()) ? email : SUPER_ADMIN_EMAIL;
+        writeSuperAdminFirestoreProfile(uid, effectiveEmail, null);
+    }
+
+    private static void writeSuperAdminFirestoreProfile(String uid, String email, SetupCallback callback) {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
 
-        // 1. Write to profiles collection
         Map<String, Object> profile = new HashMap<>();
         profile.put("id", uid);
-        profile.put("email", SUPER_ADMIN_EMAIL);
+        profile.put("email", email);
         profile.put("full_name", SUPER_ADMIN_NAME);
         profile.put("role", "SUPER_ADMIN");
         profile.put("status", "ACTIVE");
-        profile.put("created_at", new Date());
         profile.put("updated_at", new Date());
 
         db.collection("profiles").document(uid)
-                .set(profile)
+                .set(profile, SetOptions.merge())
                 .addOnSuccessListener(aVoid -> {
-                    Log.d(TAG, "Super Admin profile written to Firestore.");
-
-                    // 2. Write to organization_members
                     Map<String, Object> member = new HashMap<>();
                     member.put("id", "member_" + uid);
                     member.put("userId", uid);
                     member.put("user_id", uid);
-                    member.put("email", SUPER_ADMIN_EMAIL);
+                    member.put("email", email);
                     member.put("fullName", SUPER_ADMIN_NAME);
                     member.put("role", "SUPER_ADMIN");
                     member.put("status", "ACTIVE");
                     member.put("organizationId", OrganizationRepository.DEFAULT_ORG_ID);
                     member.put("is_primary_admin", true);
                     member.put("isPrimaryAdmin", true);
-                    member.put("createdAt", new Date());
+                    member.put("updatedAt", new Date());
                     member.put("createdBy", uid);
 
-                    java.util.List<String> perms = new java.util.ArrayList<>();
+                    List<String> perms = new ArrayList<>();
                     perms.add("MANAGE_HOSPITALS");
                     perms.add("MANAGE_ADMINS");
                     perms.add("MANAGE_DOCTORS");
@@ -149,31 +114,29 @@ public class SuperAdminSetupHelper {
                     member.put("adminPermissions", perms);
 
                     db.collection("organization_members").document("member_" + uid)
-                            .set(member)
-                            .addOnSuccessListener(v2 -> {
-                                // 3. Also write to users collection for backward compat
-                                Map<String, Object> userDoc = new HashMap<>();
-                                userDoc.put("email", SUPER_ADMIN_EMAIL);
-                                userDoc.put("fullName", SUPER_ADMIN_NAME);
-                                userDoc.put("name", SUPER_ADMIN_NAME);
-                                userDoc.put("role", "SUPER_ADMIN");
-                                userDoc.put("status", "ACTIVE");
-                                userDoc.put("organizationId", OrganizationRepository.DEFAULT_ORG_ID);
-                                userDoc.put("createdAt", new Date());
+                            .set(member, SetOptions.merge());
 
-                                db.collection("users").document(uid).set(userDoc);
+                    Map<String, Object> userDoc = new HashMap<>();
+                    userDoc.put("email", email);
+                    userDoc.put("fullName", SUPER_ADMIN_NAME);
+                    userDoc.put("name", SUPER_ADMIN_NAME);
+                    userDoc.put("role", "SUPER_ADMIN");
+                    userDoc.put("status", "ACTIVE");
+                    userDoc.put("organizationId", OrganizationRepository.DEFAULT_ORG_ID);
+                    userDoc.put("updatedAt", new Date());
 
-                                Log.d(TAG, "Super Admin bootstrap complete.");
-                                callback.onComplete(false, "Super Admin account created successfully.");
-                            })
-                            .addOnFailureListener(e -> {
-                                Log.e(TAG, "Failed to write org member: " + e.getMessage());
-                                callback.onComplete(false, "Profile created (org member write failed).");
-                            });
+                    db.collection("users").document(uid).set(userDoc, SetOptions.merge());
+
+                    Log.d(TAG, "Super Admin Firestore profile synchronized for UID: " + uid);
+                    if (callback != null) {
+                        callback.onComplete(true, "Super Admin profile synchronized.");
+                    }
                 })
                 .addOnFailureListener(e -> {
-                    Log.e(TAG, "Failed to write Super Admin profile: " + e.getMessage());
-                    callback.onError("Failed to write profile: " + e.getMessage());
+                    Log.w(TAG, "Failed to sync Super Admin profile: " + e.getMessage());
+                    if (callback != null) {
+                        callback.onError("Failed to sync profile: " + e.getMessage());
+                    }
                 });
     }
 }

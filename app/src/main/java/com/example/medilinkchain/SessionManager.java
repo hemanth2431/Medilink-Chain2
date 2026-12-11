@@ -20,6 +20,7 @@ public class SessionManager {
     private static final String KEY_VERIFICATION_STATUS = "VerificationStatus";
     private static final String KEY_REGISTRATION_ID = "RegistrationId";
     private static final String KEY_SUPABASE_TOKEN = "SupabaseToken";
+    private static final String KEY_SUPABASE_REFRESH_TOKEN = "SupabaseRefreshToken";
     private static final String KEY_SUPABASE_USER_ID = "SupabaseUserId";
 
     private final SharedPreferences pref;
@@ -84,13 +85,24 @@ public class SessionManager {
     }
 
     public void saveSupabaseSession(String token, String userId) {
+        saveSupabaseSession(token, null, userId);
+    }
+
+    public void saveSupabaseSession(String token, String refreshToken, String userId) {
         editor.putString(KEY_SUPABASE_TOKEN, token != null ? token : "");
+        if (refreshToken != null && !refreshToken.isEmpty()) {
+            editor.putString(KEY_SUPABASE_REFRESH_TOKEN, refreshToken);
+        }
         editor.putString(KEY_SUPABASE_USER_ID, userId != null ? userId : "");
         editor.apply();
     }
 
     public String getSupabaseToken() {
         return pref.getString(KEY_SUPABASE_TOKEN, "");
+    }
+
+    public String getSupabaseRefreshToken() {
+        return pref.getString(KEY_SUPABASE_REFRESH_TOKEN, "");
     }
 
     public String getSupabaseUserId() {

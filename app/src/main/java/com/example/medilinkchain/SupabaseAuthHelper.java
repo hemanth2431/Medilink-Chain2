@@ -1,5 +1,6 @@
 package com.example.medilinkchain;
 
+import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
@@ -236,6 +237,52 @@ public class SupabaseAuthHelper {
         final String finalMsg = message;
         final boolean finalDup = isDuplicate;
         postFailure(callback, finalMsg, finalDup);
+    }
+
+    /**
+     * Synchronously refreshes an expired Supabase JWT access token using the stored refresh token.
+     * Must be called from a background thread. Returns the new access token, or null on failure.
+     */
+    public static String refreshSessionSync(Context context) {
+        if (context == null || !SupabaseConfig.isConfigured()) return null;
+        SessionManager sessionManager = new SessionManager(context.getApplicationContext());
+        String refreshToken = sessionManager.getSupabaseRefreshToken();
+        if (refreshToken == null || refreshToken.trim().isEmpty()) {
+            return null;
+        }
+
+        try {
+            JSONObject bodyJson = new JSONObject();
+            bodyJson.put("refresh_token", refreshToken.trim());
+
+            String endpoint = SupabaseConfig.SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token";
+            RequestBody requestBody = RequestBody.create(bodyJson.toString(), JSON);
+            Request request = new Request.Builder()
+                    .url(endpoint)
+                    .post(requestBody)
+                    .addHeader("apikey", SupabaseConfig.SUPABASE_ANON_KEY)
+                    .addHeader("Content-Type", "application/json")
+                    .build();
+
+            try (Response response = HTTP_CLIENT.newCall(request).execute()) {
+                String resBody = response.body() != null ? response.body().string() : "";
+                Log.d(TAG, "Supabase refreshSession HTTP " + response.code());
+                if (response.isSuccessful() && !resBody.isEmpty()) {
+                    JSONObject json = new JSONObject(resBody);
+                    String newAccess = json.optString("access_token", "");
+                    String newRefresh = json.optString("refresh_token", refreshToken);
+                    JSONObject userObj = json.optJSONObject("user");
+                    String userId = userObj != null ? userObj.optString("id", sessionManager.getSupabaseUserId()) : sessionManager.getSupabaseUserId();
+                    if (!newAccess.isEmpty()) {
+                        sessionManager.saveSupabaseSession(newAccess, newRefresh, userId);
+                        return newAccess;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "Failed to refresh Supabase session: " + e.getMessage());
+        }
+        return null;
     }
 
     private static void postFailure(AuthCallback callback, String errorMessage, boolean isDuplicate) {

@@ -73,11 +73,11 @@
                             android:clickable="true"
                             android:focusable="true"
                             android:padding="8dp"
-                            android:src="@drawable/ic_history"
+                            android:src="@drawable/ic_refresh"
                             app:tint="#FFFFFF" />
                     </RelativeLayout>
 
-                    <!-- Subtitle -->
+                    <!-- Subtitle & Manual City Switch -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -86,15 +86,42 @@
                         android:textSize="20sp"
                         android:textStyle="bold" />
 
-                    <TextView
-                        android:id="@+id/tvLocationStatus"
-                        android:layout_width="wrap_content"
+                    <RelativeLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:layout_marginBottom="14dp"
-                        android:text="Live GPS &amp; OpenStreetMap discovery"
-                        android:textColor="#E0E7FF"
-                        android:textSize="13sp" />
+                        android:layout_marginTop="4dp"
+                        android:layout_marginBottom="14dp">
+
+                        <TextView
+                            android:id="@+id/tvLocationStatus"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentStart="true"
+                            android:layout_toStartOf="@+id/btnManualCity"
+                            android:layout_centerVertical="true"
+                            android:paddingEnd="8dp"
+                            android:text="Checking location permissions..."
+                            android:textColor="#E0E7FF"
+                            android:textSize="13sp"
+                            android:maxLines="1"
+                            android:ellipsize="end" />
+
+                        <TextView
+                            android:id="@+id/btnManualCity"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:background="?attr/selectableItemBackground"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="4dp"
+                            android:text="Enter City"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </RelativeLayout>
 
                     <!-- Search Bar -->
                     <com.google.android.material.card.MaterialCardView
@@ -126,8 +153,9 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_toEndOf="@id/imgSearchIcon"
+                                android:layout_toStartOf="@+id/btnClearSearch"
                                 android:background="@null"
-                                android:hint="Search hospitals, clinics..."
+                                android:hint="Filter loaded hospitals or clinics..."
                                 android:textSize="14sp"
                                 android:paddingStart="12dp"
                                 android:paddingEnd="12dp"
@@ -197,90 +225,46 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:gravity="center"
-                        android:text="Location permission is required to find hospitals near you."
+                        android:text="Please enable location permission."
                         android:textColor="#B45309"
                         android:textSize="13sp" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnBannerAction"
-                        android:layout_width="wrap_content"
-                        android:layout_height="40dp"
-                        android:layout_marginTop="12dp"
-                        android:text="Allow Location"
-                        android:textColor="#FFFFFF"
-                        android:textSize="13sp"
-                        android:textStyle="bold"
-                        app:cornerRadius="20dp"
-                        app:backgroundTint="#D97706"
-                        android:insetTop="0dp"
-                        android:insetBottom="0dp" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- OpenStreetMap Section -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardMapContainer"
-                android:layout_width="match_parent"
-                android:layout_height="260dp"
-                android:layout_marginStart="16dp"
-                android:layout_marginEnd="16dp"
-                android:layout_marginTop="12dp"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="3dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="#E2E8F0"
-                app:cardBackgroundColor="#FFFFFF">
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent">
-
-                    <!-- OpenStreetMap MapView -->
-                    <org.osmdroid.views.MapView
-                        android:id="@+id/osmMapView"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent" />
-
-                    <!-- Map Overlay Badge (Attribution & Status) -->
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_alignParentTop="true"
-                        android:layout_margin="10dp"
-                        android:background="@drawable/bg_distance_badge"
-                        android:paddingHorizontal="10dp"
-                        android:paddingVertical="4dp"
+                        android:layout_marginTop="12dp"
                         android:orientation="horizontal"
-                        android:gravity="center_vertical">
+                        android:gravity="center">
 
-                        <TextView
-                            android:id="@+id/tvMapBadge"
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnBannerAction"
                             android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="© OpenStreetMap"
-                            android:textColor="#1D4ED8"
-                            android:textSize="10sp"
-                            android:textStyle="bold" />
+                            android:layout_height="40dp"
+                            android:layout_marginEnd="8dp"
+                            android:text="Allow Location"
+                            android:textColor="#FFFFFF"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="20dp"
+                            app:backgroundTint="#D97706"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnBannerCity"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:text="Enter City"
+                            android:textColor="#92400E"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            app:cornerRadius="20dp"
+                            app:strokeColor="#D97706"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp" />
                     </LinearLayout>
-
-                    <!-- Re-Center User Location FAB -->
-                    <com.google.android.material.floatingactionbutton.FloatingActionButton
-                        android:id="@+id/fabMyLocation"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_alignParentBottom="true"
-                        android:layout_margin="12dp"
-                        app:fabCustomSize="42dp"
-                        app:maxImageSize="22dp"
-                        app:elevation="4dp"
-                        app:backgroundTint="#FFFFFF"
-                        app:tint="#1E293B"
-                        android:src="@drawable/ic_my_location"
-                        android:contentDescription="Center on My Location" />
-
-                </RelativeLayout>
+                </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <!-- Filter Chips Row -->
@@ -345,7 +329,7 @@
                 </com.google.android.material.chip.ChipGroup>
             </HorizontalScrollView>
 
-            <!-- Loading Indicator View (Non-blocking) -->
+            <!-- Loading Indicator View -->
             <LinearLayout
                 android:id="@+id/layoutLoading"
                 android:layout_width="match_parent"
@@ -400,7 +384,7 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
-                    android:text="Discovering..."
+                    android:text="Ready"
                     android:textColor="#8E24AA"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -413,7 +397,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:gravity="center"
-                android:padding="32dp"
+                android:padding="28dp"
                 android:visibility="gone">
 
                 <ImageView
@@ -421,15 +405,16 @@
                     android:layout_width="56dp"
                     android:layout_height="56dp"
                     android:src="@drawable/ic_hospital"
-                    app:tint="#CBD5E1" />
+                    app:tint="#94A3B8" />
 
                 <TextView
                     android:id="@+id/tvEmptyTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="Unable to find nearby hospitals"
-                    android:textColor="#475569"
+                    android:gravity="center"
+                    android:text="No hospitals found near your location."
+                    android:textColor="#334155"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -437,25 +422,47 @@
                     android:id="@+id/tvEmptySubtitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="6dp"
                     android:gravity="center"
-                    android:text="Check your location settings and internet connection."
-                    android:textColor="#94A3B8"
+                    android:text="Try refreshing your location or entering a city manually."
+                    android:textColor="#64748B"
                     android:textSize="13sp" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnRetry"
+                <LinearLayout
                     android:layout_width="wrap_content"
-                    android:layout_height="40dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Retry"
-                    android:textColor="#FFFFFF"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    app:cornerRadius="20dp"
-                    app:backgroundTint="#8E24AA"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp" />
+                    android:orientation="horizontal"
+                    android:gravity="center">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnRetry"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="10dp"
+                        android:text="Retry"
+                        android:textColor="#FFFFFF"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="20dp"
+                        app:backgroundTint="#8E24AA"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEmptySearchCity"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:text="Enter City"
+                        android:textColor="#8E24AA"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="20dp"
+                        app:strokeColor="#8E24AA"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp" />
+                </LinearLayout>
             </LinearLayout>
 
             <!-- Dynamic RecyclerView -->
@@ -471,5 +478,20 @@
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <!-- FAB: Refresh GPS Location -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabMyLocation"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="20dp"
+        app:fabCustomSize="52dp"
+        app:maxImageSize="26dp"
+        app:elevation="6dp"
+        app:backgroundTint="#8E24AA"
+        app:tint="#FFFFFF"
+        android:src="@drawable/ic_my_location"
+        android:contentDescription="Refresh my location" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

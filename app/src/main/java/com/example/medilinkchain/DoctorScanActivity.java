@@ -113,7 +113,16 @@ public class DoctorScanActivity extends AppCompatActivity {
         // Action Buttons
         findViewById(R.id.btnToggleFlashlight).setOnClickListener(v -> toggleFlashlight());
         findViewById(R.id.btnImportGallery).setOnClickListener(v -> importFromGallery());
-        findViewById(R.id.backArrow).setOnClickListener(v -> finish());
+        findViewById(R.id.backArrow).setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+
+        View securityShield = findViewById(R.id.securityShield);
+        if (securityShield != null) {
+            securityShield.setOnClickListener(v -> new MaterialAlertDialogBuilder(this)
+                    .setTitle("Authorized Clinical QR Access")
+                    .setMessage("Patient QR codes are verified against Firebase access policies before displaying clinical details.")
+                    .setPositiveButton("OK", null)
+                    .show());
+        }
 
         // Setup bottom navigation bar
         BottomNavigationView bottomNav = findViewById(R.id.bottomNavigationView);
@@ -122,10 +131,27 @@ public class DoctorScanActivity extends AppCompatActivity {
             bottomNav.setOnItemSelectedListener(item -> {
                 int itemId = item.getItemId();
                 if (itemId == R.id.nav_doctor_dashboard) {
+                    Intent navIntent = new Intent(DoctorScanActivity.this, DoctorDashboardActivity.class);
+                    navIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(navIntent);
+                    finish();
+                    return true;
+                } else if (itemId == R.id.nav_doctor_scan) {
+                    return true;
+                } else if (itemId == R.id.nav_doctor_patients) {
+                    Intent navIntent = new Intent(DoctorScanActivity.this, DoctorHospitalPatientsActivity.class);
+                    navIntent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(navIntent);
+                    finish();
+                    return true;
+                } else if (itemId == R.id.nav_doctor_profile) {
+                    Intent navIntent = new Intent(DoctorScanActivity.this, DoctorProfileActivity.class);
+                    navIntent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(navIntent);
                     finish();
                     return true;
                 }
-                return true;
+                return false;
             });
         }
 

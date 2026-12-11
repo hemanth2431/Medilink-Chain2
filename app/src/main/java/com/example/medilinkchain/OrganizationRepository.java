@@ -4,10 +4,12 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
+import android.util.Patterns;
 
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.FirebaseOptions;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -1163,6 +1165,7 @@ public class OrganizationRepository {
             String orgId,
             String doctorId,
             String doctorName,
+            String email,
             String specialization,
             String password,
             String actorId,
@@ -1180,17 +1183,28 @@ public class OrganizationRepository {
             return;
         }
 
+        if (doctorName == null || doctorName.trim().isEmpty()) {
+            postFailure(callback, "Doctor Name is required");
+            return;
+        }
+
+        if (email == null || email.trim().isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches()) {
+            postFailure(callback, "Please enter a valid Email Address");
+            return;
+        }
+
         if (password == null || password.length() < 6) {
             postFailure(callback, "Password must be at least 6 characters long");
             return;
         }
 
-        final String cleanDoctorId = doctorId.trim().toUpperCase();
-        final String cleanDoctorName = (doctorName != null && !doctorName.trim().isEmpty()) ? doctorName.trim() : "Doctor";
+        final String cleanDoctorId = doctorId.trim().toUpperCase(Locale.ROOT);
+        final String cleanDoctorName = doctorName.trim();
+        final String cleanEmail = email.trim().toLowerCase(Locale.ROOT);
         final String cleanSpec = (specialization != null && !specialization.trim().isEmpty()) ? specialization.trim() : "General Medicine";
         final String cleanPassword = password.trim();
 
-        // Check Doctor ID uniqueness across users collection
+        // Check Doctor ID and Email uniqueness across users collection
         DB.collection("users")
                 .whereEqualTo("doctorId", cleanDoctorId)
                 .get()
@@ -1210,21 +1224,32 @@ public class OrganizationRepository {
                                 }
 
                                 DB.collection("users")
-                                        .whereEqualTo("email", cleanDoctorId)
+                                        .whereEqualTo("email", cleanEmail)
                                         .get()
                                         .addOnSuccessListener(snap3 -> {
                                             if (snap3 != null && !snap3.isEmpty()) {
-                                                postFailure(callback, "Doctor ID already exists.");
+                                                postFailure(callback, "An account with this email address already exists.");
                                                 return;
                                             }
 
-                                            proceedWithCreatingDoctorAuth(context, orgId, cleanDoctorId, cleanDoctorName, cleanSpec, cleanPassword, actorId, actorEmail, actorRole, callback);
+                                            DB.collection("users")
+                                                    .whereEqualTo("authEmail", cleanEmail)
+                                                    .get()
+                                                    .addOnSuccessListener(snap4 -> {
+                                                        if (snap4 != null && !snap4.isEmpty()) {
+                                                            postFailure(callback, "An account with this email address already exists.");
+                                                            return;
+                                                        }
+
+                                                        proceedWithCreatingDoctorAuth(context, orgId, cleanDoctorId, cleanDoctorName, cleanEmail, cleanSpec, cleanPassword, actorId, actorEmail, actorRole, callback);
+                                                    })
+                                                    .addOnFailureListener(e -> proceedWithCreatingDoctorAuth(context, orgId, cleanDoctorId, cleanDoctorName, cleanEmail, cleanSpec, cleanPassword, actorId, actorEmail, actorRole, callback));
                                         })
-                                        .addOnFailureListener(e -> proceedWithCreatingDoctorAuth(context, orgId, cleanDoctorId, cleanDoctorName, cleanSpec, cleanPassword, actorId, actorEmail, actorRole, callback));
+                                        .addOnFailureListener(e -> proceedWithCreatingDoctorAuth(context, orgId, cleanDoctorId, cleanDoctorName, cleanEmail, cleanSpec, cleanPassword, actorId, actorEmail, actorRole, callback));
                             })
-                            .addOnFailureListener(e -> proceedWithCreatingDoctorAuth(context, orgId, cleanDoctorId, cleanDoctorName, cleanSpec, cleanPassword, actorId, actorEmail, actorRole, callback));
+                            .addOnFailureListener(e -> proceedWithCreatingDoctorAuth(context, orgId, cleanDoctorId, cleanDoctorName, cleanEmail, cleanSpec, cleanPassword, actorId, actorEmail, actorRole, callback));
                 })
-                .addOnFailureListener(e -> proceedWithCreatingDoctorAuth(context, orgId, cleanDoctorId, cleanDoctorName, cleanSpec, cleanPassword, actorId, actorEmail, actorRole, callback));
+                .addOnFailureListener(e -> proceedWithCreatingDoctorAuth(context, orgId, cleanDoctorId, cleanDoctorName, cleanEmail, cleanSpec, cleanPassword, actorId, actorEmail, actorRole, callback));
     }
 
     private static void proceedWithCreatingDoctorAuth(
@@ -1232,6 +1257,7 @@ public class OrganizationRepository {
             String orgId,
             String cleanDoctorId,
             String cleanDoctorName,
+            String cleanEmail,
             String cleanSpec,
             String cleanPassword,
             String actorId,
@@ -1239,19 +1265,19 @@ public class OrganizationRepository {
             String actorRole,
             ActionCallback callback) {
 
-        final String authEmail = cleanDoctorId.contains("@")
-                ? cleanDoctorId.toLowerCase()
-                : (cleanDoctorId.toLowerCase() + "@doctor.medilinkchain.org");
-
         DB.collection("organizations").document(orgId).get()
                 .addOnSuccessListener(orgDoc -> {
                     final String hospName = orgDoc.exists() && orgDoc.getString("name") != null
                             ? orgDoc.getString("name")
-                            : (orgDoc.exists() && orgDoc.getString("organizationName") != null ? orgDoc.getString("organizationName") : "Hospital");
+                            : (orgDoc.exists() && orgDoc.getString("organizationName") != null ? orgDoc.getString("organizationName") : "MediLinkChain Central Network");
                     final String hospCode = orgDoc.exists() && orgDoc.getString("code") != null
                             ? orgDoc.getString("code")
-                            : "HOSP";
+                            : "MAIN";
 
+                    // Dispatch server-side Supabase Edge Function call when session token is active (non-blocking)
+                    dispatchSupabaseCreateDoctorEdgeFunction(context, orgId, cleanDoctorId, cleanDoctorName, cleanEmail, cleanSpec, cleanPassword);
+
+                    // Use secondary FirebaseApp instance so Super Admin's primary session stays intact
                     FirebaseApp secondaryApp;
                     try {
                         secondaryApp = FirebaseApp.getInstance("DoctorAuthApp");
@@ -1262,40 +1288,64 @@ public class OrganizationRepository {
 
                     final FirebaseAuth secondaryAuth = FirebaseAuth.getInstance(secondaryApp);
 
-                    secondaryAuth.createUserWithEmailAndPassword(authEmail, cleanPassword)
+                    secondaryAuth.createUserWithEmailAndPassword(cleanEmail, cleanPassword)
                             .addOnCompleteListener(authTask -> {
                                 if (authTask.isSuccessful() && secondaryAuth.getCurrentUser() != null) {
                                     String newUid = secondaryAuth.getCurrentUser().getUid();
                                     secondaryAuth.signOut();
-                                    proceedWithDoctorAssignment(orgId, hospName, hospCode, newUid, cleanDoctorId, cleanDoctorName, cleanSpec, authEmail, actorId, actorEmail, actorRole, callback);
+                                    proceedWithDoctorAssignment(orgId, hospName, hospCode, newUid, cleanDoctorId, cleanDoctorName, cleanEmail, cleanSpec, actorId, actorEmail, actorRole, callback);
                                 } else {
-                                    secondaryAuth.signInWithEmailAndPassword(authEmail, cleanPassword)
-                                            .addOnCompleteListener(signInTask -> {
-                                                if (signInTask.isSuccessful() && secondaryAuth.getCurrentUser() != null) {
-                                                    String existingUid = secondaryAuth.getCurrentUser().getUid();
-                                                    secondaryAuth.signOut();
-                                                    proceedWithDoctorAssignment(orgId, hospName, hospCode, existingUid, cleanDoctorId, cleanDoctorName, cleanSpec, authEmail, actorId, actorEmail, actorRole, callback);
-                                                } else {
-                                                    DB.collection("users").whereEqualTo("doctorId", cleanDoctorId).limit(1).get()
-                                                            .addOnSuccessListener(existingUserSnap -> {
-                                                                if (existingUserSnap != null && !existingUserSnap.isEmpty()) {
-                                                                    String existingUid = existingUserSnap.getDocuments().get(0).getId();
-                                                                    proceedWithDoctorAssignment(orgId, hospName, hospCode, existingUid, cleanDoctorId, cleanDoctorName, cleanSpec, authEmail, actorId, actorEmail, actorRole, callback);
-                                                                } else {
-                                                                    String err = authTask.getException() != null ? authTask.getException().getMessage() : "Failed to create Doctor account.";
-                                                                    postFailure(callback, err);
-                                                                }
-                                                            })
-                                                            .addOnFailureListener(e -> {
-                                                                String err = authTask.getException() != null ? authTask.getException().getMessage() : "Failed to create Doctor account.";
-                                                                postFailure(callback, err);
-                                                            });
-                                                }
-                                            });
+                                    Exception exp = authTask.getException();
+                                    if (exp instanceof FirebaseAuthUserCollisionException) {
+                                        postFailure(callback, "An account with this email address already exists.");
+                                    } else {
+                                        String err = exp != null ? exp.getMessage() : "Failed to create Doctor account.";
+                                        postFailure(callback, err);
+                                    }
                                 }
                             });
                 })
                 .addOnFailureListener(e -> postFailure(callback, e.getMessage()));
+    }
+
+    private static void dispatchSupabaseCreateDoctorEdgeFunction(
+            Context context,
+            String orgId,
+            String doctorId,
+            String doctorName,
+            String email,
+            String specialization,
+            String password) {
+        if (!SupabaseConfig.isConfigured() || context == null) return;
+        String supabaseToken = new SessionManager(context).getSupabaseToken();
+        if (supabaseToken == null || supabaseToken.trim().isEmpty()) return;
+
+        EXECUTOR.execute(() -> {
+            try {
+                JSONObject payload = new JSONObject();
+                payload.put("doctor_id", doctorId);
+                payload.put("full_name", doctorName);
+                payload.put("email", email);
+                payload.put("organization_id", orgId);
+                payload.put("specialization", specialization);
+                payload.put("password", password);
+
+                String url = SupabaseConfig.SUPABASE_URL + "/functions/v1/create-doctor";
+                Request request = new Request.Builder()
+                        .url(url)
+                        .post(RequestBody.create(payload.toString(), MediaType.parse("application/json; charset=utf-8")))
+                        .addHeader("apikey", SupabaseConfig.SUPABASE_ANON_KEY)
+                        .addHeader("Authorization", "Bearer " + supabaseToken)
+                        .addHeader("Content-Type", "application/json")
+                        .build();
+
+                try (Response response = HTTP_CLIENT.newCall(request).execute()) {
+                    Log.d(TAG, "Supabase create-doctor Edge Function HTTP " + response.code());
+                }
+            } catch (Exception e) {
+                Log.d(TAG, "Supabase create-doctor Edge Function sync skipped/offline: " + e.getMessage());
+            }
+        });
     }
 
     private static void proceedWithDoctorAssignment(
@@ -1305,8 +1355,8 @@ public class OrganizationRepository {
             String doctorUid,
             String cleanDoctorId,
             String cleanDoctorName,
+            String cleanEmail,
             String cleanSpec,
-            String authEmail,
             String actorId,
             String actorEmail,
             String actorRole,
@@ -1324,8 +1374,8 @@ public class OrganizationRepository {
         memberData.put("role", RolePermissionManager.ROLE_DOCTOR);
         memberData.put("status", "PENDING");
         memberData.put("fullName", cleanDoctorName);
-        memberData.put("email", cleanDoctorId);
-        memberData.put("authEmail", authEmail);
+        memberData.put("email", cleanEmail);
+        memberData.put("authEmail", cleanEmail);
         memberData.put("hospitalName", hospName);
         memberData.put("hospitalCode", hospCode);
         memberData.put("specialization", cleanSpec);
@@ -1339,8 +1389,8 @@ public class OrganizationRepository {
                     Map<String, Object> userData = new HashMap<>();
                     userData.put("doctorId", cleanDoctorId);
                     userData.put("doctorRegistrationId", cleanDoctorId);
-                    userData.put("email", cleanDoctorId);
-                    userData.put("authEmail", authEmail);
+                    userData.put("email", cleanEmail);
+                    userData.put("authEmail", cleanEmail);
                     userData.put("fullName", cleanDoctorName);
                     userData.put("name", cleanDoctorName);
                     userData.put("role", "DOCTOR");
@@ -1352,6 +1402,8 @@ public class OrganizationRepository {
                     userData.put("verificationStatus", "PENDING");
                     userData.put("accountStatus", "PENDING");
                     userData.put("profileComplete", true);
+                    userData.put("first_login", true);
+                    userData.put("firstLogin", true);
                     userData.put("createdAt", now);
                     userData.put("updatedAt", now);
 
@@ -1365,13 +1417,15 @@ public class OrganizationRepository {
                     doctorProfile.put("registration_id", cleanDoctorId);
                     doctorProfile.put("doctorRegistrationId", cleanDoctorId);
                     doctorProfile.put("fullName", cleanDoctorName);
-                    doctorProfile.put("email", cleanDoctorId);
+                    doctorProfile.put("email", cleanEmail);
                     doctorProfile.put("hospitalName", hospName);
                     doctorProfile.put("hospitalCode", hospCode);
                     doctorProfile.put("specialization", cleanSpec);
                     doctorProfile.put("verificationStatus", "PENDING");
                     doctorProfile.put("accountStatus", "PENDING");
                     doctorProfile.put("status", "PENDING");
+                    doctorProfile.put("first_login", true);
+                    doctorProfile.put("firstLogin", true);
                     doctorProfile.put("createdAt", now);
                     doctorProfile.put("submittedAt", now);
 
@@ -1385,7 +1439,7 @@ public class OrganizationRepository {
                             "DOCTOR_INVITED",
                             "DOCTOR",
                             doctorUid,
-                            "Doctor assigned: " + cleanDoctorName + " (" + cleanDoctorId + ") for " + hospName
+                            "Doctor invited: " + cleanDoctorName + " (" + cleanEmail + " / " + cleanDoctorId + ") for " + hospName
                     );
 
                     postSuccess(callback);

@@ -7,6 +7,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
@@ -41,7 +42,14 @@ public class EmergencyActivity extends AppCompatActivity {
         tvPatientName = findViewById(R.id.tvPatientName);
         tvPatientId = findViewById(R.id.tvPatientId);
 
-        backBtn.setOnClickListener(v -> finish());
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                finish();
+            }
+        });
+
+        backBtn.setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
 
         FirebaseUser currentUser = auth.getCurrentUser();
         if (currentUser == null) {

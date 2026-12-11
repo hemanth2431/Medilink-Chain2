@@ -59,7 +59,7 @@
                     android:id="@+id/tvHospitalName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Apollo Hospital"
+                    android:text="Hospital Name"
                     android:textColor="#0F172A"
                     android:textSize="15sp"
                     android:textStyle="bold"
@@ -71,17 +71,17 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Jubilee Hills, Hyderabad"
+                    android:text="Address"
                     android:textColor="#64748B"
                     android:textSize="12sp"
-                    android:maxLines="2"
+                    android:maxLines="3"
                     android:ellipsize="end" />
 
                 <TextView
                     android:id="@+id/tvFacilityTag"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="3dp"
                     android:text="Hospital · Emergency Care"
                     android:textColor="#8E24AA"
                     android:textSize="11sp"
@@ -104,83 +104,94 @@
                 android:textStyle="bold" />
         </RelativeLayout>
 
+        <!-- Phone / Coordinates Metadata -->
+        <LinearLayout
+            android:id="@+id/layoutPhone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:visibility="gone">
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:src="@drawable/ic_phone"
+                app:tint="#059669"
+                android:layout_marginEnd="6dp" />
+            <TextView
+                android:id="@+id/tvHospitalPhone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="+91-40-2360-7777"
+                android:textColor="#334155"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvCoordinates"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="GPS: 17.4120, 78.4320"
+            android:textColor="#94A3B8"
+            android:textSize="10sp" />
+
         <!-- Divider -->
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:background="#F1F5F9"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="10dp"
             android:layout_marginBottom="10dp" />
 
-        <!-- Bottom Action Row: Coordinates/Phone and Directions Button -->
-        <RelativeLayout
+        <!-- Bottom Action Row: Call Hospital & Get Directions -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end">
 
-            <LinearLayout
-                android:id="@+id/layoutInfo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_alignParentStart="true"
-                android:layout_toStartOf="@+id/btnDirections"
-                android:layout_centerVertical="true"
-                android:paddingEnd="8dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCallHospital"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="Call Hospital"
+                android:textColor="#059669"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                app:cornerRadius="20dp"
+                app:strokeColor="#059669"
+                app:strokeWidth="1.2dp"
+                app:icon="@drawable/ic_phone"
+                app:iconTint="#059669"
+                app:iconSize="14dp"
+                app:iconGravity="textStart"
+                android:insetTop="0dp"
+                android:insetBottom="0dp" />
 
-                <LinearLayout
-                    android:id="@+id/layoutPhone"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:visibility="gone">
-                    <ImageView
-                        android:layout_width="14dp"
-                        android:layout_height="14dp"
-                        android:src="@drawable/ic_phone"
-                        app:tint="#8E24AA"
-                        android:layout_marginEnd="4dp" />
-                    <TextView
-                        android:id="@+id/tvHospitalPhone"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="+91-40-2360-7777"
-                        android:textColor="#475569"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/tvCoordinates"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Lat: 17.412, Lon: 78.432"
-                    android:textColor="#94A3B8"
-                    android:textSize="10sp" />
-            </LinearLayout>
-
-            <!-- Directions Button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDirections"
-                android:layout_width="wrap_content"
-                android:layout_height="38dp"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                android:text="Directions"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="Get Directions"
                 android:textColor="#FFFFFF"
                 android:textSize="12sp"
                 android:textStyle="bold"
-                app:cornerRadius="19dp"
+                app:cornerRadius="20dp"
                 app:backgroundTint="#8E24AA"
                 app:icon="@drawable/ic_navigation"
                 app:iconTint="#FFFFFF"
                 app:iconSize="14dp"
                 app:iconGravity="textStart"
-                android:paddingStart="14dp"
-                android:paddingEnd="16dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp" />
-        </RelativeLayout>
+        </LinearLayout>
 
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

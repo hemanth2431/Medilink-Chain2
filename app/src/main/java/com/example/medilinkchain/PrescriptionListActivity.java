@@ -118,7 +118,7 @@ public class PrescriptionListActivity extends AppCompatActivity implements Presc
         if (item.getFileUrl() != null && !item.getFileUrl().isEmpty()) {
             openDocumentUrl(item.getFileUrl(), item.getFileType());
         } else if (item.getFilePath() != null && !item.getFilePath().isEmpty()) {
-            SupabaseStorageHelper.createSignedUrl(item.getFilePath(), 604800, new SupabaseStorageHelper.SignedUrlCallback() {
+            SupabaseStorageHelper.createSignedUrl(this, item.getFilePath(), 604800, new SupabaseStorageHelper.SignedUrlCallback() {
                 @Override
                 public void onSuccess(String signedUrl) {
                     openDocumentUrl(signedUrl, item.getFileType());

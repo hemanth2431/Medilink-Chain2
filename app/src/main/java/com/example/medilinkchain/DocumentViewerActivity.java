@@ -198,9 +198,9 @@ public class DocumentViewerActivity extends AppCompatActivity {
         zoomableDocView.setVisibility(View.INVISIBLE);
         layoutPdfPageNav.setVisibility(View.GONE);
 
-        // If storagePath is provided and rawUrl is missing, obtain signed URL first
-        if ((rawUrl == null || rawUrl.isEmpty()) && (storagePath != null && !storagePath.isEmpty())) {
-            SupabaseStorageHelper.createSignedUrl(storagePath, 3600, new SupabaseStorageHelper.SignedUrlCallback() {
+        // Always prefer generating a fresh temporary signed URL when storagePath is available
+        if (storagePath != null && !storagePath.isEmpty()) {
+            SupabaseStorageHelper.createSignedUrl(this, storagePath, 3600, new SupabaseStorageHelper.SignedUrlCallback() {
                 @Override
                 public void onSuccess(String signedUrl) {
                     rawUrl = signedUrl;
@@ -209,7 +209,11 @@ public class DocumentViewerActivity extends AppCompatActivity {
 
                 @Override
                 public void onFailure(String errorMessage) {
-                    showError("Unable to load document", "Could not generate secure storage access URL: " + errorMessage);
+                    if (rawUrl != null && !rawUrl.isEmpty()) {
+                        downloadAndDisplayFile(rawUrl);
+                    } else {
+                        showError("Unable to load document", "Could not generate secure storage access URL: " + errorMessage);
+                    }
                 }
             });
         } else if (rawUrl != null && !rawUrl.isEmpty()) {

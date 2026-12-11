@@ -104,6 +104,18 @@ public class MedicineDashboardActivity extends AppCompatActivity implements Medi
 
         backBtn.setOnClickListener(v -> finish());
 
+        View refreshBtn = findViewById(R.id.refreshBtn);
+        if (refreshBtn != null) {
+            refreshBtn.setOnClickListener(v -> {
+                Toast.makeText(this, "Refreshing...", Toast.LENGTH_SHORT).show();
+                if (tabLayout.getSelectedTabPosition() == 0) {
+                    loadMedications();
+                } else {
+                    loadHistory();
+                }
+            });
+        }
+
         fabAddMedicine.setOnClickListener(v -> {
             Intent intent = new Intent(MedicineDashboardActivity.this, AddEditMedicineActivity.class);
             startActivity(intent);

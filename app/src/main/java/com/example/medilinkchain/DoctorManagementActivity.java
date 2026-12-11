@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
+import android.util.Patterns;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -216,9 +217,11 @@ public class DoctorManagementActivity extends AppCompatActivity {
 
         EditText inputDocId = dialogView.findViewById(R.id.inputDoctorRegId);
         EditText inputFullName = dialogView.findViewById(R.id.inputDoctorFullName);
+        EditText inputEmail = dialogView.findViewById(R.id.inputDoctorEmail);
         EditText inputSpec = dialogView.findViewById(R.id.inputSpecialization);
         EditText inputPassword = dialogView.findViewById(R.id.inputDoctorPassword);
         EditText inputConfirmPassword = dialogView.findViewById(R.id.inputDoctorConfirmPassword);
+        ProgressBar progressCreate = dialogView.findViewById(R.id.progressBarCreateDoctor);
 
         View layoutHospitalReadOnly = dialogView.findViewById(R.id.layoutHospitalReadOnly);
         TextView textHospital = dialogView.findViewById(R.id.textAssignedHospital);
@@ -229,34 +232,15 @@ public class DoctorManagementActivity extends AppCompatActivity {
         MaterialButton btnCancel = dialogView.findViewById(R.id.btnCancelCreateDoctor);
 
         // Always open with completely clean empty fields and disable autofill
-        if (inputDocId != null) {
-            inputDocId.setText("");
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                inputDocId.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
-            }
-        }
-        if (inputFullName != null) {
-            inputFullName.setText("");
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                inputFullName.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
-            }
-        }
-        if (inputSpec != null) {
-            inputSpec.setText("");
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                inputSpec.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
-            }
-        }
-        if (inputPassword != null) {
-            inputPassword.setText("");
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                inputPassword.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
-            }
-        }
-        if (inputConfirmPassword != null) {
-            inputConfirmPassword.setText("");
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                inputConfirmPassword.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+        EditText[] dialogFields = new EditText[] {
+                inputDocId, inputFullName, inputEmail, inputSpec, inputPassword, inputConfirmPassword
+        };
+        for (EditText f : dialogFields) {
+            if (f != null) {
+                f.setText("");
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                    f.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
+                }
             }
         }
 
@@ -317,34 +301,75 @@ public class DoctorManagementActivity extends AppCompatActivity {
             btnConfirm.setOnClickListener(v -> {
                 String docId = inputDocId != null ? inputDocId.getText().toString().trim() : "";
                 String fullName = inputFullName != null ? inputFullName.getText().toString().trim() : "";
+                String email = inputEmail != null ? inputEmail.getText().toString().trim() : "";
                 String spec = inputSpec != null ? inputSpec.getText().toString().trim() : "";
                 String password = inputPassword != null ? inputPassword.getText().toString().trim() : "";
                 String confirmPassword = inputConfirmPassword != null ? inputConfirmPassword.getText().toString().trim() : "";
 
                 if (docId.isEmpty()) {
+                    if (inputDocId != null) {
+                        inputDocId.setError("Doctor ID is required");
+                        inputDocId.requestFocus();
+                    }
                     Toast.makeText(this, "Please enter a valid Doctor ID", Toast.LENGTH_SHORT).show();
                     return;
                 }
                 if (fullName.isEmpty()) {
+                    if (inputFullName != null) {
+                        inputFullName.setError("Doctor Name is required");
+                        inputFullName.requestFocus();
+                    }
                     Toast.makeText(this, "Doctor Name is required", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                if (email.isEmpty()) {
+                    if (inputEmail != null) {
+                        inputEmail.setError("Email Address is required");
+                        inputEmail.requestFocus();
+                    }
+                    Toast.makeText(this, "Email Address is required", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                    if (inputEmail != null) {
+                        inputEmail.setError("Enter a valid email address");
+                        inputEmail.requestFocus();
+                    }
+                    Toast.makeText(this, "Please enter a valid email address", Toast.LENGTH_SHORT).show();
                     return;
                 }
                 if (spec.isEmpty()) {
                     spec = "General Medicine";
                 }
                 if (password.isEmpty()) {
+                    if (inputPassword != null) {
+                        inputPassword.setError("Password is required");
+                        inputPassword.requestFocus();
+                    }
                     Toast.makeText(this, "Please enter a password", Toast.LENGTH_SHORT).show();
                     return;
                 }
                 if (password.length() < 6) {
+                    if (inputPassword != null) {
+                        inputPassword.setError("Minimum 6 characters required");
+                        inputPassword.requestFocus();
+                    }
                     Toast.makeText(this, "Password must be at least 6 characters long", Toast.LENGTH_SHORT).show();
                     return;
                 }
                 if (confirmPassword.isEmpty()) {
+                    if (inputConfirmPassword != null) {
+                        inputConfirmPassword.setError("Please confirm the password");
+                        inputConfirmPassword.requestFocus();
+                    }
                     Toast.makeText(this, "Please confirm the password", Toast.LENGTH_SHORT).show();
                     return;
                 }
                 if (!password.equals(confirmPassword)) {
+                    if (inputConfirmPassword != null) {
+                        inputConfirmPassword.setError("Passwords do not match");
+                        inputConfirmPassword.requestFocus();
+                    }
                     Toast.makeText(this, "Passwords do not match", Toast.LENGTH_SHORT).show();
                     return;
                 }
@@ -357,16 +382,27 @@ public class DoctorManagementActivity extends AppCompatActivity {
                     }
                 }
 
-                dialog.dismiss();
-                performAssignDoctor(chosenOrgId, docId, fullName, spec, password);
+                performAssignDoctor(dialog, btnConfirm, progressCreate, chosenOrgId, docId, fullName, email, spec, password);
             });
         }
 
         dialog.show();
     }
 
-    private void performAssignDoctor(String orgId, String docId, String fullName, String spec, String password) {
+    private void performAssignDoctor(
+            androidx.appcompat.app.AlertDialog dialog,
+            MaterialButton btnConfirm,
+            ProgressBar progressCreate,
+            String orgId,
+            String docId,
+            String fullName,
+            String email,
+            String spec,
+            String password) {
+        if (progressCreate != null) progressCreate.setVisibility(View.VISIBLE);
+        if (btnConfirm != null) btnConfirm.setEnabled(false);
         progressBarDoctors.setVisibility(View.VISIBLE);
+
         String actorId = (currentUser != null) ? currentUser.getUid() : "admin";
         String actorEmail = (currentUser != null && currentUser.getEmail() != null) ? currentUser.getEmail() : "admin@medilinkchain.org";
         String actorRole = isSuperAdmin ? "SUPER_ADMIN" : "HOSPITAL_ADMIN";
@@ -376,6 +412,7 @@ public class DoctorManagementActivity extends AppCompatActivity {
                 orgId,
                 docId,
                 fullName,
+                email,
                 spec,
                 password,
                 actorId,
@@ -385,13 +422,19 @@ public class DoctorManagementActivity extends AppCompatActivity {
                     @Override
                     public void onSuccess() {
                         progressBarDoctors.setVisibility(View.GONE);
-                        Toast.makeText(DoctorManagementActivity.this, "Doctor invited successfully! Status: PENDING", Toast.LENGTH_SHORT).show();
+                        if (progressCreate != null) progressCreate.setVisibility(View.GONE);
+                        if (dialog != null && dialog.isShowing()) dialog.dismiss();
+                        Toast.makeText(DoctorManagementActivity.this,
+                                "Doctor account created & invited (" + email + "). Status: PENDING",
+                                Toast.LENGTH_LONG).show();
                         loadDoctors();
                     }
 
                     @Override
                     public void onFailure(String error) {
                         progressBarDoctors.setVisibility(View.GONE);
+                        if (progressCreate != null) progressCreate.setVisibility(View.GONE);
+                        if (btnConfirm != null) btnConfirm.setEnabled(true);
                         Toast.makeText(DoctorManagementActivity.this, error, Toast.LENGTH_LONG).show();
                     }
                 }
@@ -720,8 +763,11 @@ public class DoctorManagementActivity extends AppCompatActivity {
                         ? doctor.getHospitalName()
                         : "MediLinkChain Organization");
             }
-            if (holder.textDoctorEmail != null) {
-                holder.textDoctorEmail.setText(doctor.getEmail());
+            if (doctor.getEmail() != null && !doctor.getEmail().trim().isEmpty()) {
+                if (holder.layoutDoctorEmail != null) holder.layoutDoctorEmail.setVisibility(View.VISIBLE);
+                if (holder.textDoctorEmail != null) holder.textDoctorEmail.setText(doctor.getEmail());
+            } else {
+                if (holder.layoutDoctorEmail != null) holder.layoutDoctorEmail.setVisibility(View.GONE);
             }
 
             if (doctor.getMedicalRegistrationNumber() != null && !doctor.getMedicalRegistrationNumber().isEmpty()) {
@@ -791,7 +837,7 @@ public class DoctorManagementActivity extends AppCompatActivity {
         class DoctorViewHolder extends RecyclerView.ViewHolder {
             TextView textDoctorName, textDoctorSpecialization, textDoctorRegId, textDoctorHospital, textDoctorEmail, textDoctorMedRegNum;
             TextView textDoctorStatusBadge, textRejectionReason;
-            View layoutRejectionReason, layoutDoctorActions, layoutDoctorMedRegNum;
+            View layoutRejectionReason, layoutDoctorActions, layoutDoctorMedRegNum, layoutDoctorEmail;
             MaterialCardView docStatusBadgeCard;
             MaterialButton btnApproveDoctor, btnRejectDoctor, btnToggleDoctorStatus;
 
@@ -802,6 +848,7 @@ public class DoctorManagementActivity extends AppCompatActivity {
                 textDoctorRegId = itemView.findViewById(R.id.textDoctorRegId);
                 textDoctorHospital = itemView.findViewById(R.id.textDoctorHospital);
                 textDoctorEmail = itemView.findViewById(R.id.textDoctorEmail);
+                layoutDoctorEmail = itemView.findViewById(R.id.layoutDoctorEmail);
                 textDoctorMedRegNum = itemView.findViewById(R.id.textDoctorMedRegNum);
                 layoutDoctorMedRegNum = itemView.findViewById(R.id.layoutDoctorMedRegNum);
                 textDoctorStatusBadge = itemView.findViewById(R.id.textDoctorStatusBadge);

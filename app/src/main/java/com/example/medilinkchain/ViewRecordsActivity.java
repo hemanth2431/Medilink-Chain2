@@ -148,22 +148,36 @@ public class ViewRecordsActivity extends AppCompatActivity {
         bottomNavigationView.setOnItemSelectedListener(item -> {
             int itemId = item.getItemId();
             if (itemId == R.id.nav_dashboard) {
-                startActivity(new Intent(ViewRecordsActivity.this, DashboardActivity.class));
+                Intent navIntent = new Intent(ViewRecordsActivity.this, DashboardActivity.class);
+                navIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(navIntent);
                 finish();
                 return true;
             } else if (itemId == R.id.nav_records) {
                 return true;
             } else if (itemId == R.id.nav_hospitals) {
-                startActivity(new Intent(ViewRecordsActivity.this, HospitalActivity.class));
+                Intent navIntent = new Intent(ViewRecordsActivity.this, HospitalActivity.class);
+                navIntent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(navIntent);
                 finish();
                 return true;
             } else if (itemId == R.id.nav_profile) {
-                startActivity(new Intent(ViewRecordsActivity.this, ProfileActivity.class));
+                Intent navIntent = new Intent(ViewRecordsActivity.this, ProfileActivity.class);
+                navIntent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(navIntent);
                 finish();
                 return true;
             }
             return false;
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (bottomNavigationView != null && bottomNavigationView.getVisibility() == View.VISIBLE) {
+            bottomNavigationView.setSelectedItemId(R.id.nav_records);
+        }
     }
 
     private void showEmptyState(boolean show) {
@@ -197,6 +211,13 @@ public class ViewRecordsActivity extends AppCompatActivity {
         }
 
         activePatientId = patientId;
+
+        // When a Doctor/Admin inspects a patient's records, hide Patient bottom navigation and self-upload FAB
+        boolean viewingAnotherPatient = auth.getCurrentUser() != null && !activePatientId.equals(auth.getCurrentUser().getUid());
+        if (viewingAnotherPatient) {
+            if (bottomNavigationView != null) bottomNavigationView.setVisibility(View.GONE);
+            if (fabAddRecord != null) fabAddRecord.setVisibility(View.GONE);
+        }
 
         // Fetch records exclusively from subcollection: users/{uid}/medicalRecords
         firestoreListener = db.collection("users").document(patientId).collection("medicalRecords")

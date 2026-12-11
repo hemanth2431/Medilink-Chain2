@@ -253,7 +253,7 @@ public class RecordDetailsActivity extends AppCompatActivity {
         String displayDate = (viewRecordDate != null && viewRecordDate.getText() != null) ? viewRecordDate.getText().toString() : "";
 
         if (storagePath != null && !storagePath.isEmpty()) {
-            SupabaseStorageHelper.createSignedUrl(storagePath, 3600, new SupabaseStorageHelper.SignedUrlCallback() {
+            SupabaseStorageHelper.createSignedUrl(this, storagePath, 3600, new SupabaseStorageHelper.SignedUrlCallback() {
                 @Override
                 public void onSuccess(String signedUrl) {
                     runOnUiThread(() -> openViewer(signedUrl, displayName, displayDate));
@@ -376,10 +376,7 @@ public class RecordDetailsActivity extends AppCompatActivity {
 
         String rawName = getFileName(newFileUri);
 
-        // Delete previous file from storage if present
-        if (storagePath != null && !storagePath.isEmpty()) {
-            SupabaseStorageHelper.deleteFile(storagePath, null);
-        }
+        final String previousStoragePath = storagePath;
 
         // Determine MIME type
         String mimeType = getContentResolver().getType(newFileUri);
@@ -414,6 +411,9 @@ public class RecordDetailsActivity extends AppCompatActivity {
                         storagePath = newStoragePath;
                         fileName = finalRawName.replaceAll("[^a-zA-Z0-9._-]", "_");
                         newFileUri = null;
+                        if (previousStoragePath != null && !previousStoragePath.isEmpty() && !previousStoragePath.equals(newStoragePath)) {
+                            SupabaseStorageHelper.deleteFile(RecordDetailsActivity.this, previousStoragePath, null);
+                        }
                         writeRecordToFirestore(date, hospital, description);
                     }
 
@@ -497,7 +497,7 @@ public class RecordDetailsActivity extends AppCompatActivity {
 
         // Delete from Supabase Storage first if storagePath is present
         if (storagePath != null && !storagePath.isEmpty()) {
-            SupabaseStorageHelper.deleteFile(storagePath, null);
+            SupabaseStorageHelper.deleteFile(this, storagePath, null);
         }
 
         db.collection("users").document(targetPatientId).collection("medicalRecords").document(recordId)

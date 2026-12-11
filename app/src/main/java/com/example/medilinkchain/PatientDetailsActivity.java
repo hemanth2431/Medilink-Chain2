@@ -3,11 +3,14 @@ package com.example.medilinkchain;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -50,7 +53,19 @@ public class PatientDetailsActivity extends AppCompatActivity {
         emergencyBtn = findViewById(R.id.emergencyBtn);
 
         // Back button navigation
-        findViewById(R.id.backArrow).setOnClickListener(v -> finish());
+        findViewById(R.id.backArrow).setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+
+        // Details verification badge menu
+        View detailsMenu = findViewById(R.id.detailsMenu);
+        if (detailsMenu != null) {
+            detailsMenu.setOnClickListener(v -> new MaterialAlertDialogBuilder(this)
+                    .setTitle("Authorized Patient Record Access")
+                    .setMessage("Clinical access verified for patient: "
+                            + (patientName != null ? patientName.getText() : "Patient")
+                            + "\nStatus: " + (patientAccessText != null ? patientAccessText.getText() : "Authorized & Verified"))
+                    .setPositiveButton("OK", null)
+                    .show());
+        }
 
         // Initialize Firestore
         db = FirebaseFirestore.getInstance();
@@ -72,20 +87,24 @@ public class PatientDetailsActivity extends AppCompatActivity {
 
         // VIEW RECORDS routing
         viewRecordsBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(PatientDetailsActivity.this, ViewRecordsActivity.class);
-            if (!loadedPatientUid.isEmpty()) {
-                intent.putExtra("patientId", loadedPatientUid);
-                intent.putExtra("PATIENT_ID", loadedPatientUid);
+            if (loadedPatientUid.isEmpty()) {
+                Toast.makeText(this, "Loading patient profile, please wait...", Toast.LENGTH_SHORT).show();
+                return;
             }
+            Intent intent = new Intent(PatientDetailsActivity.this, ViewRecordsActivity.class);
+            intent.putExtra("patientId", loadedPatientUid);
+            intent.putExtra("PATIENT_ID", loadedPatientUid);
             startActivity(intent);
         });
 
         // EMERGENCY DETAILS routing
         emergencyBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(PatientDetailsActivity.this, EmergencyActivity.class);
-            if (!loadedPatientUid.isEmpty()) {
-                intent.putExtra("patientId", loadedPatientUid);
+            if (loadedPatientUid.isEmpty()) {
+                Toast.makeText(this, "Loading patient profile, please wait...", Toast.LENGTH_SHORT).show();
+                return;
             }
+            Intent intent = new Intent(PatientDetailsActivity.this, EmergencyActivity.class);
+            intent.putExtra("patientId", loadedPatientUid);
             startActivity(intent);
         });
     }

@@ -70,15 +70,21 @@ public class ProfileActivity extends AppCompatActivity {
         bottomNavigationView.setOnItemSelectedListener(item -> {
             int itemId = item.getItemId();
             if (itemId == R.id.nav_dashboard) {
-                startActivity(new Intent(ProfileActivity.this, DashboardActivity.class));
+                Intent navIntent = new Intent(ProfileActivity.this, DashboardActivity.class);
+                navIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(navIntent);
                 finish();
                 return true;
             } else if (itemId == R.id.nav_records) {
-                startActivity(new Intent(ProfileActivity.this, ViewRecordsActivity.class));
+                Intent navIntent = new Intent(ProfileActivity.this, ViewRecordsActivity.class);
+                navIntent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(navIntent);
                 finish();
                 return true;
             } else if (itemId == R.id.nav_hospitals) {
-                startActivity(new Intent(ProfileActivity.this, HospitalActivity.class));
+                Intent navIntent = new Intent(ProfileActivity.this, HospitalActivity.class);
+                navIntent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(navIntent);
                 finish();
                 return true;
             } else if (itemId == R.id.nav_profile) {
@@ -86,6 +92,14 @@ public class ProfileActivity extends AppCompatActivity {
             }
             return false;
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (bottomNavigationView != null) {
+            bottomNavigationView.setSelectedItemId(R.id.nav_profile);
+        }
     }
 
     private void loadUserProfile() {
