@@ -51,7 +51,7 @@ jobs:
       - name: Build Debug APK & Run Android JUnit Unit Tests
         env:
           MAPS_API_KEY: ${{ secrets.MAPS_API_KEY }}
-        run: ./gradlew assembleDebug testDebugUnitTest --no-daemon
+        run: ./gradlew assembleDebug testDebugUnitTest --no-daemon -Dorg.gradle.java.home="$JAVA_HOME"
 
       - name: Execute Web Client & API Verification (Selenium Runner)
         env:

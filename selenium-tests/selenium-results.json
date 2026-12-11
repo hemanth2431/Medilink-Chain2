@@ -1,7 +1,7 @@
 {
   "suite": "MediLinkChain Web & API Verification",
-  "generatedAt": "2026-12-11T05:22:31.151Z",
-  "startedAt": "2026-12-11T05:22:29.626Z",
+  "generatedAt": "2026-12-11T05:29:14.647Z",
+  "startedAt": "2026-12-11T05:29:13.298Z",
   "targetWebUrl": "http://localhost:3000",
   "webServerReachable": true,
   "webServerNote": "HTTP 200",
@@ -20,7 +20,7 @@
       "expected": "Uses HTTPS Supabase URL and public client key only",
       "actual": "HTTPS Supabase URL & createClient verified; no service_role secret found",
       "status": "PASSED",
-      "durationMs": 2,
+      "durationMs": 1,
       "failureReason": ""
     },
     {
@@ -28,9 +28,9 @@
       "module": "Backend API Connectivity",
       "scenario": "Supabase GoTrue Auth health check over HTTPS",
       "expected": "HTTPS endpoint reachable without 5xx failure",
-      "actual": "HTTP 200 in 764ms",
+      "actual": "HTTP 200 in 787ms",
       "status": "PASSED",
-      "durationMs": 764,
+      "durationMs": 787,
       "failureReason": ""
     },
     {
@@ -38,9 +38,9 @@
       "module": "Storage Access Security",
       "scenario": "Verify private medical-records bucket blocks unauthenticated public fetch",
       "expected": "HTTP 400/401/403/404 rejected access (never HTTP 200)",
-      "actual": "HTTP 400 in 672ms",
+      "actual": "HTTP 400 in 385ms",
       "status": "PASSED",
-      "durationMs": 672,
+      "durationMs": 385,
       "failureReason": ""
     },
     {
@@ -48,9 +48,9 @@
       "module": "Row Level Security & Auth",
       "scenario": "Verify medical_records REST endpoint rejects requests lacking apikey/JWT",
       "expected": "HTTP 401/403 Unauthorized",
-      "actual": "HTTP 401 in 66ms",
+      "actual": "HTTP 401 in 148ms",
       "status": "PASSED",
-      "durationMs": 66,
+      "durationMs": 148,
       "failureReason": ""
     },
     {

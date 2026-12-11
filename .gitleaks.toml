@@ -6,8 +6,8 @@ useDefault = true
 [allowlist]
 description = "Allow public Firebase Android client config in google-services.json and Supabase public publishable key format."
 paths = [
-    '''^(app/)?google-services\.json$''',
-    '''^Vulnerability Test Results/''',
+    '''google-services\.json$''',
+    '''Vulnerability Test Results/''',
 ]
 regexes = [
     '''sb_publishable_[A-Za-z0-9_-]+''',

@@ -224,16 +224,16 @@
 
         <activity
             android:name=".SignupActivity"
-            android:exported="true" />
+            android:exported="false" />
         <activity
             android:name=".DashboardActivity"
             android:exported="false" />
         <activity
             android:name=".LoginActivity"
-            android:exported="true" />
+            android:exported="false" />
         <activity
             android:name=".SettingsActivity"
-            android:exported="true" />
+            android:exported="false" />
 
         <!-- LAUNCHER ACTIVITY -->
         <activity

@@ -61,8 +61,7 @@ jobs:
 
       - name: Run Gitleaks Secret Detection Scan
         run: |
-          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest detect --source="/repo" --config="/repo/.gitleaks.toml" --no-git --redact --report-format=json --report-path="/repo/gitleaks-results.json" --exit-code=1
-          mv gitleaks-results.json "Vulnerability Test Results/gitleaks-results.json"
+          docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:latest detect --source="." --config="/repo/.gitleaks.toml" --no-git --redact --verbose --report-format=json --report-path="/repo/Vulnerability Test Results/gitleaks-results.json" --exit-code=1
 
       - name: Generate Security Excel Workbooks & Enforce Critical Gate
         env:
