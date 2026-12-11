@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-12-11T05:23:34.501Z",
+  "targetUrl": "https://jpnnsyatozetlgkwchuy.supabase.co/auth/v1/health",
+  "virtualUsers": 100,
+  "configuredDurationSec": 60,
+  "actualDurationSec": 60.76,
+  "totalRequests": 3210,
+  "requestsPerSecond": 52.83,
+  "latencyMs": {
+    "min": 63,
+    "avg": 1116,
+    "p50": 953,
+    "p95": 3281,
+    "p99": 4979,
+    "max": 8011
+  },
+  "statusCounts": {
+    "200": 3202,
+    "ERR:TIMEOUT": 8
+  },
+  "serverOrNetworkErrors": 8,
+  "errorRatePercent": 0.25,
+  "slaPassed": true
+}

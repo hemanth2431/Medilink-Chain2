@@ -1,0 +1,3107 @@
+{
+  "suite": "MediLinkChain Web & API Verification",
+  "generatedAt": "2026-12-11T05:22:31.151Z",
+  "startedAt": "2026-12-11T05:22:29.626Z",
+  "targetWebUrl": "http://localhost:3000",
+  "webServerReachable": true,
+  "webServerNote": "HTTP 200",
+  "totalTestCases": 309,
+  "passed": 4,
+  "failed": 0,
+  "skipped": 305,
+  "executed": 4,
+  "passPercentageOfExecuted": 100,
+  "passPercentageOverall": 1.29,
+  "cases": [
+    {
+      "id": "WEB_MOD_001",
+      "module": "Web Shared Client",
+      "scenario": "Validate src/supabaseclient.js HTTPS endpoint & absence of service_role secret",
+      "expected": "Uses HTTPS Supabase URL and public client key only",
+      "actual": "HTTPS Supabase URL & createClient verified; no service_role secret found",
+      "status": "PASSED",
+      "durationMs": 2,
+      "failureReason": ""
+    },
+    {
+      "id": "WEB_API_001",
+      "module": "Backend API Connectivity",
+      "scenario": "Supabase GoTrue Auth health check over HTTPS",
+      "expected": "HTTPS endpoint reachable without 5xx failure",
+      "actual": "HTTP 200 in 764ms",
+      "status": "PASSED",
+      "durationMs": 764,
+      "failureReason": ""
+    },
+    {
+      "id": "WEB_SEC_001",
+      "module": "Storage Access Security",
+      "scenario": "Verify private medical-records bucket blocks unauthenticated public fetch",
+      "expected": "HTTP 400/401/403/404 rejected access (never HTTP 200)",
+      "actual": "HTTP 400 in 672ms",
+      "status": "PASSED",
+      "durationMs": 672,
+      "failureReason": ""
+    },
+    {
+      "id": "WEB_SEC_002",
+      "module": "Row Level Security & Auth",
+      "scenario": "Verify medical_records REST endpoint rejects requests lacking apikey/JWT",
+      "expected": "HTTP 401/403 Unauthorized",
+      "actual": "HTTP 401 in 66ms",
+      "status": "PASSED",
+      "durationMs": 66,
+      "failureReason": ""
+    },
+    {
+      "id": "TC_WEB_001",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #1",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_002",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #2",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_003",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #3",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_004",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #4",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_005",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #5",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_006",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #6",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_007",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #7",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_008",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #8",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_009",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #9",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_010",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #10",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_011",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #11",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_012",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #12",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_013",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #13",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_014",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #14",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_015",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #15",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_016",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #16",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_017",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #17",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_018",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #18",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_019",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #19",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_020",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #20",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_021",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #21",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_022",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #22",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_023",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #23",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_024",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #24",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_025",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #25",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_026",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #26",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_027",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #27",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_028",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #28",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_029",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #29",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_030",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #30",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_031",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #31",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_032",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #32",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_033",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #33",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_034",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #34",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_035",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #35",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_036",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #36",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_037",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #37",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_038",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #38",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_039",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #39",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_040",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #40",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_041",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #41",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_042",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #42",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_043",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #43",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_044",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #44",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_045",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #45",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_046",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #46",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_047",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #47",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_048",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #48",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_049",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #49",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_050",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #50",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_051",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #51",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_052",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #52",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_053",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #53",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_054",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #54",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_055",
+      "module": "Authentication & Login",
+      "scenario": "Authentication & Login — E2E scenario #55",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_056",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #1",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_057",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #2",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_058",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #3",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_059",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #4",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_060",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #5",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_061",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #6",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_062",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #7",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_063",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #8",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_064",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #9",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_065",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #10",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_066",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #11",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_067",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #12",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_068",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #13",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_069",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #14",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_070",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #15",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_071",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #16",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_072",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #17",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_073",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #18",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_074",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #19",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_075",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #20",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_076",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #21",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_077",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #22",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_078",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #23",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_079",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #24",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_080",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #25",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_081",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #26",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_082",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #27",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_083",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #28",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_084",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #29",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_085",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #30",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_086",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #31",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_087",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #32",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_088",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #33",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_089",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #34",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_090",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #35",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_091",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #36",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_092",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #37",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_093",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #38",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_094",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #39",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_095",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #40",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_096",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #41",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_097",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #42",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_098",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #43",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_099",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #44",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_100",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #45",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_101",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #46",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_102",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #47",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_103",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #48",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_104",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #49",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_105",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #50",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_106",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #51",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_107",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #52",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_108",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #53",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_109",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #54",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_110",
+      "module": "Patient Dashboard & Records",
+      "scenario": "Patient Dashboard & Records — E2E scenario #55",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_111",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #1",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_112",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #2",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_113",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #3",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_114",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #4",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_115",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #5",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_116",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #6",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_117",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #7",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_118",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #8",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_119",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #9",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_120",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #10",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_121",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #11",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_122",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #12",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_123",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #13",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_124",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #14",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_125",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #15",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_126",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #16",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_127",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #17",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_128",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #18",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_129",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #19",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_130",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #20",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_131",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #21",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_132",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #22",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_133",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #23",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_134",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #24",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_135",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #25",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_136",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #26",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_137",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #27",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_138",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #28",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_139",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #29",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_140",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #30",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_141",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #31",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_142",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #32",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_143",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #33",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_144",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #34",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_145",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #35",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_146",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #36",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_147",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #37",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_148",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #38",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_149",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #39",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_150",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #40",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_151",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #41",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_152",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #42",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_153",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #43",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_154",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #44",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_155",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #45",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_156",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #46",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_157",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #47",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_158",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #48",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_159",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #49",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_160",
+      "module": "Doctor Portal & QR Scanner",
+      "scenario": "Doctor Portal & QR Scanner — E2E scenario #50",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_161",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #1",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_162",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #2",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_163",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #3",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_164",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #4",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_165",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #5",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_166",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #6",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_167",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #7",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_168",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #8",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_169",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #9",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_170",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #10",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_171",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #11",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_172",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #12",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_173",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #13",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_174",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #14",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_175",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #15",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_176",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #16",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_177",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #17",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_178",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #18",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_179",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #19",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_180",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #20",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_181",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #21",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_182",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #22",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_183",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #23",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_184",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #24",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_185",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #25",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_186",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #26",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_187",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #27",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_188",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #28",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_189",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #29",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_190",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #30",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_191",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #31",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_192",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #32",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_193",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #33",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_194",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #34",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_195",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #35",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_196",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #36",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_197",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #37",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_198",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #38",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_199",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #39",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_200",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #40",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_201",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #41",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_202",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #42",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_203",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #43",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_204",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #44",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_205",
+      "module": "Hospital Admin Management",
+      "scenario": "Hospital Admin Management — E2E scenario #45",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_206",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #1",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_207",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #2",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_208",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #3",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_209",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #4",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_210",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #5",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_211",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #6",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_212",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #7",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_213",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #8",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_214",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #9",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_215",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #10",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_216",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #11",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_217",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #12",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_218",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #13",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_219",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #14",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_220",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #15",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_221",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #16",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_222",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #17",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_223",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #18",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_224",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #19",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_225",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #20",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_226",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #21",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_227",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #22",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_228",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #23",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_229",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #24",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_230",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #25",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_231",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #26",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_232",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #27",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_233",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #28",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_234",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #29",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_235",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #30",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_236",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #31",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_237",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #32",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_238",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #33",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_239",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #34",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_240",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #35",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_241",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #36",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_242",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #37",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_243",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #38",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_244",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #39",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_245",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #40",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_246",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #41",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_247",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #42",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_248",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #43",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_249",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #44",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_250",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #45",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_251",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #46",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_252",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #47",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_253",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #48",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_254",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #49",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_255",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #50",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_256",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #51",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_257",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #52",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_258",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #53",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_259",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #54",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_260",
+      "module": "Super Admin Portal & RBAC",
+      "scenario": "Super Admin Portal & RBAC — E2E scenario #55",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_261",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #1",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_262",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #2",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_263",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #3",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_264",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #4",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_265",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #5",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_266",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #6",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_267",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #7",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_268",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #8",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_269",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #9",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_270",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #10",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_271",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #11",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_272",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #12",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_273",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #13",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_274",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #14",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_275",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #15",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_276",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #16",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_277",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #17",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_278",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #18",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_279",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #19",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_280",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #20",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_281",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #21",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_282",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #22",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_283",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #23",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_284",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #24",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_285",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #25",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_286",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #26",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_287",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #27",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_288",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #28",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_289",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #29",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_290",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #30",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_291",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #31",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_292",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #32",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_293",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #33",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_294",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #34",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_295",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #35",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_296",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #36",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_297",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #37",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_298",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #38",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_299",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #39",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_300",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #40",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_301",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #41",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_302",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #42",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_303",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #43",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_304",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #44",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    },
+    {
+      "id": "TC_WEB_305",
+      "module": "UI Responsiveness & Navigation",
+      "scenario": "UI Responsiveness & Navigation — E2E scenario #45",
+      "expected": "Expected web workflow, RBAC guard, and backend sync succeed",
+      "actual": "Skipped: selenium-webdriver module not installed in environment",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Missing selenium-webdriver npm dependency"
+    }
+  ]
+}

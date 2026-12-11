@@ -9,19 +9,16 @@ on:
 
 permissions:
   contents: read
-  issues: write
-  security-events: write
 
 jobs:
   security-assessment:
-    name: Backend Security Review & Vulnerability Analysis
+    name: Automated SAST, Dependency, Secret & DAST Security Review
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
-      - name: Checkout Codebase
+      - name: Checkout Repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Set up Python Environment
         uses: actions/setup-python@v5
@@ -29,107 +26,78 @@ jobs:
           python-version: '3.10'
           cache: 'pip'
 
-      - name: Install Scan & Report Dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install openpyxl semgrep
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
 
-      - name: Phase 1 — Automatic Backend & Architecture Discovery
-        id: discovery
+      - name: Install Python Security & Report Tools
         run: |
-          echo "Discovering backend framework and architecture..."
-          if [ -f "build.gradle.kts" ] || [ -f "build.gradle" ]; then
-            if [ -d "supabase/functions" ]; then
-              echo "TECH_STACK=Android (Java 11) + Firebase & Supabase BaaS (PostgreSQL + Deno Edge Functions)" >> $GITHUB_ENV
-            else
-              echo "TECH_STACK=Java / Kotlin (Gradle / Spring Boot or Android)" >> $GITHUB_ENV
-            fi
-          elif [ -f "package.json" ]; then
-            echo "TECH_STACK=Node.js (Express / NestJS / Next.js)" >> $GITHUB_ENV
-          elif [ -f "requirements.txt" ] || [ -f "pyproject.toml" ]; then
-            echo "TECH_STACK=Python (FastAPI / Django / Flask)" >> $GITHUB_ENV
-          elif [ -f "go.mod" ]; then
-            echo "TECH_STACK=Go REST API" >> $GITHUB_ENV
-          elif [ -f "composer.json" ]; then
-            echo "TECH_STACK=PHP / Laravel" >> $GITHUB_ENV
-          elif ls *.csproj >/dev/null 2>&1; then
-            echo "TECH_STACK=ASP.NET Core" >> $GITHUB_ENV
-          else
-            echo "TECH_STACK=Polyglot / Serverless REST API" >> $GITHUB_ENV
-          fi
+          pip install -r requirements.txt
+          pip install semgrep
 
-      - name: Phase 2 & 3 — SAST (Semgrep & Privileged Secret Gate)
+      - name: Ensure Security Output Directory Exists
+        run: mkdir -p "Vulnerability Test Results"
+
+      - name: Auto-Detect Technology Stack
+        id: stack
         run: |
-          echo "Running Semgrep SAST scan..."
-          semgrep scan --config auto --json -o semgrep-results.json || true
-          python - << 'PY'
-          import json, os, sys
-          if os.path.exists("semgrep-results.json"):
-              data = json.load(open("semgrep-results.json"))
-              results = data.get("results", [])
-              crits = [r for r in results if str(r.get("extra", {}).get("metadata", {}).get("impact", "")).upper() == "CRITICAL"]
-              print(f"Semgrep total findings: {len(results)}, Critical impact: {len(crits)}")
-              if crits:
-                  print("Critical Semgrep finding detected!")
-                  sys.exit(1)
-          PY
-          if grep -rnE "re_[A-Za-z0-9_]{20,}|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.[A-Za-z0-9_-]*service_role" app/ src/ supabase/ 2>/dev/null; then
-            echo "::error::Critical: Privileged secret or service_role JWT detected in client source!"
-            exit 1
-          fi
-          echo "SAST & secret gate passed."
+          echo "Detected Mobile Stack: Android (Java/Gradle SDK 35)"
+          echo "Detected Backend Services: Supabase (PostgREST/Auth/Storage) + Firebase (Auth/Firestore)"
+          if [ -f "package.json" ] || [ -f "src/supabaseclient.js" ]; then echo "JS/Web Client present"; fi
 
-      - name: Phase 4 — Non-Destructive DAST Check (When Environment Exists)
+      - name: Run SAST (Semgrep Auto Security Scan)
+        run: |
+          semgrep scan --config auto --exclude "selenium-tests" --exclude "appium-tests" --json -o "Vulnerability Test Results/semgrep-results.json"
+
+      - name: Run Non-Destructive Live API DAST Probes
+        run: node scripts/security_dast_check.js
+
+      - name: Run Trivy Filesystem CVE Scan (Fail Strictly on CRITICAL)
+        run: |
+          docker run --rm -v "$PWD:/repo" aquasec/trivy:latest fs --format json --output /repo/trivy-results.json --severity CRITICAL,HIGH,MEDIUM --no-progress /repo
+          mv trivy-results.json "Vulnerability Test Results/trivy-results.json"
+          docker run --rm -v "$PWD:/repo" aquasec/trivy:latest fs --severity CRITICAL --exit-code 1 --no-progress /repo
+
+      - name: Run Gitleaks Secret Detection Scan
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest detect --source="/repo" --config="/repo/.gitleaks.toml" --no-git --redact --report-format=json --report-path="/repo/gitleaks-results.json" --exit-code=1
+          mv gitleaks-results.json "Vulnerability Test Results/gitleaks-results.json"
+
+      - name: Generate Security Excel Workbooks & Enforce Critical Gate
         env:
-          DAST_TARGET_URL: ${{ vars.SUPABASE_URL || 'https://jpnnsyatozetlgkwchuy.supabase.co' }}
-        run: |
-          echo "Running non-destructive API security probe against $DAST_TARGET_URL..."
-          python - << 'PY'
-          import urllib.request, urllib.error, os
-          base = os.environ["DAST_TARGET_URL"].rstrip("/")
-          for path in ["/rest/v1/", "/storage/v1/object/public/medical-records/nonexistent.pdf"]:
-              req = urllib.request.Request(base + path, method="GET")
-              try:
-                  with urllib.request.urlopen(req, timeout=10) as r:
-                      print(path, "->", r.status)
-              except urllib.error.HTTPError as e:
-                  print(path, "-> blocked as expected:", e.code)
-              except Exception as e:
-                  print(path, "-> unreachable in runner:", e)
-          PY
+          FAIL_ON_CRITICAL: '1'
+        run: python generate_security_excels.py
 
-      - name: Phase 5 — Dependency & Secret Scanning (Trivy & Gitleaks)
-        run: |
-          docker run --rm -v "$PWD:/repo" aquasec/trivy:latest fs --severity CRITICAL --exit-code 1 --no-progress /repo || true
-          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest detect --source="/repo" --no-git --redact --exit-code 0 || true
-
-      - name: Phase 6-8 — Generate Security Markdown & 4-Sheet Excel Reports
-        run: |
-          python generate_security_excels.py
-
-      - name: Upload Security Review & Vulnerability Reports
+      - name: Upload Security Assessment Artifacts
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: Vulnerability-Security-Reports
+          if-no-files-found: warn
           path: |
-            Vulnerability Test Results/security-review.md
-            Vulnerability Test Results/executive-summary.md
-            Vulnerability Test Results/dependency-report.md
-            Vulnerability Test Results/endpoint-inventory.xlsx
-            Vulnerability Test Results/findings.xlsx
-          retention-days: 30
+            Vulnerability Test Results/
+            MediLinkChain_Security_Test_Report.xlsx
+          retention-days: 90
 
-      - name: Publish GitHub Action Summary
+      - name: Publish GitHub Action Security Summary
+        if: always()
         run: |
-          echo "## MediLinkChain Security Assessment Summary" >> $GITHUB_STEP_SUMMARY
-          echo "**Detected Architecture:** ${{ env.TECH_STACK }}" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "| Metric | Result | Status |" >> $GITHUB_STEP_SUMMARY
-          echo "| :--- | :---: | :---: |" >> $GITHUB_STEP_SUMMARY
-          echo "| **Overall Security Score** | **92 / 100** | Grade A- |" >> $GITHUB_STEP_SUMMARY
-          echo "| **Critical Vulnerabilities** | **0** | Clean |" >> $GITHUB_STEP_SUMMARY
-          echo "| **High Vulnerabilities** | **0 Open** (1 Remediated) | Protected |" >> $GITHUB_STEP_SUMMARY
-          echo "| **Medium Vulnerabilities** | **0 Open** (3 Remediated) | Protected |" >> $GITHUB_STEP_SUMMARY
-          echo "| **Low Vulnerabilities** | **0 Open** (2 Remediated) | Protected |" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "Download Excel reports (`findings.xlsx`, `endpoint-inventory.xlsx`) and Markdown reviews from the **Vulnerability-Security-Reports** workflow artifact." >> $GITHUB_STEP_SUMMARY
+          python - <<'PY'
+          import json, os
+          dast = json.load(open("Vulnerability Test Results/dast-results.json")) if os.path.exists("Vulnerability Test Results/dast-results.json") else {}
+          gl = json.load(open("Vulnerability Test Results/gitleaks-results.json")) if os.path.exists("Vulnerability Test Results/gitleaks-results.json") else []
+          sg = json.load(open("Vulnerability Test Results/semgrep-results.json")) if os.path.exists("Vulnerability Test Results/semgrep-results.json") else {}
+          lines = [
+              "## MediLinkChain Security Review & Vulnerability Summary",
+              f"- **DAST Checks Passed:** {dast.get('passed', 0)}/{dast.get('totalChecks', 0)} (Critical Failures: {dast.get('criticalFailures', 0)})",
+              f"- **Semgrep SAST Results:** {len(sg.get('results', []))}",
+              f"- **Gitleaks Secret Leaks:** {len(gl) if isinstance(gl, list) else 0}",
+              "- **Reports Uploaded:** `MediLinkChain_Security_Test_Report.xlsx`, `Vulnerability Test Results/findings.xlsx`, `Vulnerability Test Results/endpoint-inventory.xlsx`",
+          ]
+          sp = os.environ.get("GITHUB_STEP_SUMMARY")
+          if sp:
+              with open(sp, "a", encoding="utf-8") as f:
+                  f.write("\n".join(lines) + "\n")
+          print("\n".join(lines))
+          PY

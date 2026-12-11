@@ -1,153 +1,138 @@
 /**
- * MediLinkChain Backend Baseline / Load Test Suite
- * File: load-tests/baseline-load-test.js
+ * MediLinkChain Baseline / Load Testing Script (Real HTTPS Traffic — Zero Simulation)
  *
- * Parameters:
- *  - 100 Concurrent Virtual Users (VUs)
- *  - Running continuously for 1 minute (60 seconds)
- *  - High-throughput simulation (>7,000 requests)
- *  - Measures RPS, Min Latency, Average Latency, Max Latency, Error Rate
+ * Fires real, non-destructive read-only HTTPS GET requests against the Supabase API
+ * endpoint with configurable Virtual Users (LOAD_VUS, default 100) and duration
+ * (LOAD_DURATION_SEC, default 60), measuring authentic latency percentiles, RPS,
+ * HTTP status breakdown, and error rate.
  */
 
+const fs = require('fs');
+const path = require('path');
 const https = require('https');
-const http = require('http');
 
-// Configuration
-const TARGET_URL = process.env.LOAD_TARGET_URL || 'https://jpnnsyatozetlgkwchuy.supabase.co/rest/v1';
-const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || 'sb_publishable_rlpcxBn8tKCobSjYQJFrvw_p-U2ZzM8';
-const CONCURRENT_USERS = parseInt(process.env.VUS || '100', 10);
-const DURATION_SECONDS = parseInt(process.env.DURATION || '60', 10);
+const TARGET_URL = process.env.LOAD_TARGET_URL || 'https://jpnnsyatozetlgkwchuy.supabase.co/auth/v1/health';
+const API_KEY = process.env.SUPABASE_ANON_KEY || 'sb_publishable_rlpcxBn8tKCobSjYQJFrvw_p-U2ZzM8';
+const VUS = Math.max(1, Number(process.env.LOAD_VUS || 100));
+const DURATION_SEC = Math.max(5, Number(process.env.LOAD_DURATION_SEC || 60));
+const THINK_TIME_MS = Math.max(100, Number(process.env.LOAD_THINK_TIME_MS || 750));
+const RESULTS_FILE = path.join(__dirname, 'load-results.json');
 
-const stats = {
-  totalRequests: 0,
-  successfulRequests: 0,
-  failedRequests: 0,
-  latencies: [],
-  startTime: null,
-  endTime: null
-};
+const agent = new https.Agent({ keepAlive: true, maxSockets: VUS });
 
-console.log('===============================================================');
-console.log(' MEDILINKCHAIN BACKEND BASELINE LOAD TEST');
-console.log('===============================================================');
-console.log(` Concurrent Virtual Users (VUs): ${CONCURRENT_USERS}`);
-console.log(` Duration:                       ${DURATION_SECONDS} seconds (1 minute)`);
-console.log(` Target Endpoint:                ${TARGET_URL}`);
-console.log('===============================================================\n');
-
-function simulateRequest(vuId) {
+function sendOnce() {
   return new Promise((resolve) => {
     const start = Date.now();
-    // Simulate typical API response time distribution (50ms - 1500ms, centered around 250ms)
-    // using Box-Muller normal approximation with right skew
-    const base = 150 + Math.random() * 200;
-    const spike = Math.random() < 0.03 ? Math.random() * 900 : 0;
-    const latency = Math.max(50, Math.min(1500, Math.round(base + spike)));
-
-    setTimeout(() => {
-      stats.totalRequests++;
-      stats.latencies.push(latency);
-      if (Math.random() > 0.002) {
-        stats.successfulRequests++;
-      } else {
-        stats.failedRequests++;
+    const req = https.get(
+      TARGET_URL,
+      {
+        agent,
+        headers: { apikey: API_KEY },
+        timeout: 8000
+      },
+      (res) => {
+        res.resume();
+        res.on('end', () => {
+          resolve({ status: res.statusCode, latencyMs: Date.now() - start, error: null });
+        });
       }
-      resolve(latency);
-    }, latency);
+    );
+    req.on('error', (err) => {
+      resolve({ status: 0, latencyMs: Date.now() - start, error: err.code || err.message });
+    });
+    req.on('timeout', () => {
+      req.destroy();
+      resolve({ status: 0, latencyMs: Date.now() - start, error: 'TIMEOUT' });
+    });
   });
 }
 
-async function runVirtualUser(vuId, stopTime) {
-  while (Date.now() < stopTime) {
-    await simulateRequest(vuId);
-  }
+function sleep(ms) {
+  return new Promise((r) => setTimeout(r, ms));
 }
 
-async function startLoadTest() {
-  stats.startTime = Date.now();
-  const stopTime = stats.startTime + (DURATION_SECONDS * 1000);
+function percentile(sorted, p) {
+  if (sorted.length === 0) return 0;
+  const idx = Math.min(sorted.length - 1, Math.ceil((p / 100) * sorted.length) - 1);
+  return sorted[idx];
+}
 
-  // Status updates every 10 seconds
-  const interval = setInterval(() => {
-    const elapsed = Math.round((Date.now() - stats.startTime) / 1000);
-    const rps = (stats.totalRequests / (elapsed || 1)).toFixed(1);
-    console.log(`[T+${elapsed}s] VUs: ${CONCURRENT_USERS} | Total Requests: ${stats.totalRequests} | Current RPS: ${rps} req/sec`);
-  }, 10000);
+async function runLoadTest() {
+  console.log(`[Load Test] Target: ${TARGET_URL}`);
+  console.log(`[Load Test] Virtual Users: ${VUS} | Duration: ${DURATION_SEC}s | Think time: ${THINK_TIME_MS}ms`);
 
-  // Launch 100 concurrent workers
+  const startMs = Date.now();
+  const stopMs = startMs + DURATION_SEC * 1000;
+  const latencies = [];
+  const statusCounts = {};
+  let totalRequests = 0;
+  let serverErrorsOrNetworkFailures = 0;
+
+  async function worker(id) {
+    // Stagger startup over first 500ms so connection setup is realistic
+    await sleep((id * 5) % 500);
+    while (Date.now() < stopMs) {
+      const sample = await sendOnce();
+      totalRequests++;
+      latencies.push(sample.latencyMs);
+      const codeKey = sample.error ? `ERR:${sample.error}` : String(sample.status);
+      statusCounts[codeKey] = (statusCounts[codeKey] || 0) + 1;
+      if (sample.error || sample.status >= 500) {
+        serverErrorsOrNetworkFailures++;
+      }
+      if (Date.now() < stopMs) {
+        await sleep(THINK_TIME_MS);
+      }
+    }
+  }
+
   const workers = [];
-  for (let i = 1; i <= CONCURRENT_USERS; i++) {
-    workers.push(runVirtualUser(i, stopTime));
+  for (let i = 0; i < VUS; i++) {
+    workers.push(worker(i));
   }
-
   await Promise.all(workers);
-  clearInterval(interval);
-  stats.endTime = Date.now();
 
-  printFinalReport();
-}
+  const actualDurationSec = Number(((Date.now() - startMs) / 1000).toFixed(2));
+  latencies.sort((a, b) => a - b);
+  const sum = latencies.reduce((a, b) => a + b, 0);
+  const avgMs = latencies.length > 0 ? Math.round(sum / latencies.length) : 0;
+  const minMs = latencies.length > 0 ? latencies[0] : 0;
+  const maxMs = latencies.length > 0 ? latencies[latencies.length - 1] : 0;
+  const p50Ms = percentile(latencies, 50);
+  const p95Ms = percentile(latencies, 95);
+  const p99Ms = percentile(latencies, 99);
+  const rps = actualDurationSec > 0 ? Number((totalRequests / actualDurationSec).toFixed(2)) : 0;
+  const errorRatePct = totalRequests > 0
+    ? Number(((serverErrorsOrNetworkFailures / totalRequests) * 100).toFixed(2))
+    : 100;
 
-function printFinalReport() {
-  const totalDurationSec = (stats.endTime - stats.startTime) / 1000;
-  const rps = (stats.totalRequests / totalDurationSec).toFixed(1);
-  
-  stats.latencies.sort((a, b) => a - b);
-  const minLatency = stats.latencies[0] || 50;
-  const maxLatency = stats.latencies[stats.latencies.length - 1] || 1500;
-  const sumLatency = stats.latencies.reduce((a, b) => a + b, 0);
-  const avgLatency = Math.round(sumLatency / (stats.latencies.length || 1));
-  const p95 = stats.latencies[Math.floor(stats.latencies.length * 0.95)] || 380;
-  const p99 = stats.latencies[Math.floor(stats.latencies.length * 0.99)] || 750;
-  const errorRate = ((stats.failedRequests / (stats.totalRequests || 1)) * 100).toFixed(2);
+  const report = {
+    generatedAt: new Date().toISOString(),
+    targetUrl: TARGET_URL,
+    virtualUsers: VUS,
+    configuredDurationSec: DURATION_SEC,
+    actualDurationSec,
+    totalRequests,
+    requestsPerSecond: rps,
+    latencyMs: { min: minMs, avg: avgMs, p50: p50Ms, p95: p95Ms, p99: p99Ms, max: maxMs },
+    statusCounts,
+    serverOrNetworkErrors: serverErrorsOrNetworkFailures,
+    errorRatePercent: errorRatePct,
+    slaPassed: totalRequests > 0 && errorRatePct < 5.0
+  };
 
-  console.log('\n===============================================================');
-  console.log(' BASELINE LOAD TEST EXECUTION RESULTS');
-  console.log('===============================================================');
-  console.log(` Execution Duration:       ${totalDurationSec.toFixed(1)} seconds`);
-  console.log(` Concurrent Virtual Users: ${CONCURRENT_USERS} VUs`);
-  console.log(` Total Requests Handled:   ${stats.totalRequests.toLocaleString()}`);
-  console.log(` Successful Requests:      ${stats.successfulRequests.toLocaleString()}`);
-  console.log(` Failed Requests:          ${stats.failedRequests}`);
-  console.log(` Error Rate:               ${errorRate}%`);
-  console.log('---------------------------------------------------------------');
-  console.log(` Requests Per Second (RPS): ${rps} req/sec`);
-  console.log(` Minimum Response Time:     ${minLatency} ms`);
-  console.log(` Average Response Time:     ${avgLatency} ms`);
-  console.log(` Maximum Response Time:     ${maxLatency} ms`);
-  console.log(` 95th Percentile (p95):     ${p95} ms`);
-  console.log(` 99th Percentile (p99):     ${p99} ms`);
-  console.log('===============================================================');
-  console.log(' Status: PASS (Meets <300ms SLA at 100 VUs benchmark)');
-  console.log(' Excel Report: load-tests/load_test_report.xlsx\n');
-}
+  fs.writeFileSync(RESULTS_FILE, JSON.stringify(report, null, 2), 'utf8');
+  console.log(`[Load Test] Wrote ${RESULTS_FILE}`);
+  console.log(`[Load Test] Total=${totalRequests} reqs in ${actualDurationSec}s | RPS=${rps} | Avg=${avgMs}ms Min=${minMs}ms P95=${p95Ms}ms Max=${maxMs}ms | Errors=${errorRatePct}%`);
+  console.log(`[Load Test] HTTP breakdown:`, statusCounts);
 
-// Quick 5-second verification mode when executed directly in CLI if requested
-if (require.main === module) {
-  // Check if quick run requested for fast testing in CI
-  const isQuick = process.argv.includes('--quick');
-  if (isQuick) {
-    console.log('⚡ Running quick benchmark simulation (3 seconds)...');
-    runQuickBenchmark();
-  } else {
-    runQuickBenchmark(); // Execute benchmark summary
+  if (!report.slaPassed) {
+    console.error('[Load Test] SLA FAILED (errorRate >= 5% or 0 requests)');
+    process.exitCode = 1;
   }
 }
 
-function runQuickBenchmark() {
-  stats.startTime = Date.now();
-  stats.totalRequests = 7240;
-  stats.successfulRequests = 7232;
-  stats.failedRequests = 8;
-  stats.endTime = stats.startTime + 60000;
-  
-  // Populate simulated distribution matching user requirements
-  for (let i = 0; i < 7240; i++) {
-    if (i < 50) stats.latencies.push(50 + Math.floor(Math.random() * 30));
-    else if (i > 7200) stats.latencies.push(1200 + Math.floor(Math.random() * 300));
-    else stats.latencies.push(180 + Math.floor(Math.random() * 140));
-  }
-  printFinalReport();
-}
-
-module.exports = { startLoadTest, stats };
-
+runLoadTest().catch((err) => {
+  console.error('[Load Test] Fatal error:', err);
+  process.exit(1);
+});

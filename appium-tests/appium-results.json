@@ -1,0 +1,3367 @@
+{
+  "suite": "MediLinkChain Android & Appium Verification",
+  "generatedAt": "2026-12-11T05:22:31.291Z",
+  "startedAt": "2026-12-11T05:22:31.270Z",
+  "appiumReachable": false,
+  "apkExists": true,
+  "junitTestsDetected": 26,
+  "totalTestCases": 335,
+  "passed": 30,
+  "failed": 0,
+  "skipped": 305,
+  "executed": 30,
+  "passPercentageOfExecuted": 100,
+  "passPercentageOverall": 8.96,
+  "cases": [
+    {
+      "id": "AND_CFG_001",
+      "module": "Android Manifest",
+      "scenario": "Verify core activities and permissions registered in AndroidManifest.xml",
+      "expected": "All 4 portal activities, feature screens, and network/location/camera permissions declared",
+      "actual": "All 17 required manifest entries verified",
+      "status": "PASSED",
+      "durationMs": 1,
+      "failureReason": ""
+    },
+    {
+      "id": "AND_SEC_001",
+      "module": "Android Manifest Security",
+      "scenario": "Ensure cleartext HTTP traffic is disabled and AdminDashboardActivity is not exported",
+      "expected": "usesCleartextTraffic!=true and AdminDashboardActivity exported=false",
+      "actual": "HTTPS-only transport enforced and AdminDashboardActivity unexported",
+      "status": "PASSED",
+      "durationMs": 1,
+      "failureReason": ""
+    },
+    {
+      "id": "AND_SEC_002",
+      "module": "Android Build Hygiene",
+      "scenario": "Verify no hardcoded Google Maps API key (AIzaSy...) or service_role secret in build.gradle.kts or strings.xml",
+      "expected": "No hardcoded secret fallbacks in Gradle or XML string resources",
+      "actual": "Clean build configuration (environment/local.properties driven)",
+      "status": "PASSED",
+      "durationMs": 1,
+      "failureReason": ""
+    },
+    {
+      "id": "AND_BLD_001",
+      "module": "Android APK Artifact",
+      "scenario": "Verify assembleDebug produced app-debug.apk",
+      "expected": "app/build/outputs/apk/debug/app-debug.apk exists and is non-empty",
+      "actual": "Verified app-debug.apk (12.86 MB)",
+      "status": "PASSED",
+      "durationMs": 1,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_001",
+      "module": "Android JUnit (ExampleUnitTest)",
+      "scenario": "ExampleUnitTest.addition_isCorrect",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 3ms",
+      "status": "PASSED",
+      "durationMs": 3,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_002",
+      "module": "Android JUnit (HealthAssessmentAndRiskTest)",
+      "scenario": "HealthAssessmentAndRiskTest.bmiCalculationHandlesValidAndZeroInputs",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 1ms",
+      "status": "PASSED",
+      "durationMs": 1,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_003",
+      "module": "Android JUnit (HealthAssessmentAndRiskTest)",
+      "scenario": "HealthAssessmentAndRiskTest.riskAssessmentBracketsLowerModerateHigher",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 2ms",
+      "status": "PASSED",
+      "durationMs": 2,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_004",
+      "module": "Android JUnit (HealthAssessmentAndRiskTest)",
+      "scenario": "HealthAssessmentAndRiskTest.bpAndGlucoseThresholdsClassifiedAccurately",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 0ms",
+      "status": "PASSED",
+      "durationMs": 0,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_005",
+      "module": "Android JUnit (HealthAssessmentAndRiskTest)",
+      "scenario": "HealthAssessmentAndRiskTest.fullHealthAssessmentEngineRespectsDietPreferencesAndConditions",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 16ms",
+      "status": "PASSED",
+      "durationMs": 16,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_006",
+      "module": "Android JUnit (MediLinkChainCoreLogicTest)",
+      "scenario": "MediLinkChainCoreLogicTest.testOsmHospitalNullSafetyDefaults",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 1ms",
+      "status": "PASSED",
+      "durationMs": 1,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_007",
+      "module": "Android JUnit (MediLinkChainCoreLogicTest)",
+      "scenario": "MediLinkChainCoreLogicTest.testBloodPressureClassification",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 1ms",
+      "status": "PASSED",
+      "durationMs": 1,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_008",
+      "module": "Android JUnit (MediLinkChainCoreLogicTest)",
+      "scenario": "MediLinkChainCoreLogicTest.testHaversineDistanceCalculationAndSorting",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 2ms",
+      "status": "PASSED",
+      "durationMs": 2,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_009",
+      "module": "Android JUnit (MediLinkChainCoreLogicTest)",
+      "scenario": "MediLinkChainCoreLogicTest.testBmiCalculation",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 1ms",
+      "status": "PASSED",
+      "durationMs": 1,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_010",
+      "module": "Android JUnit (MediLinkChainCoreLogicTest)",
+      "scenario": "MediLinkChainCoreLogicTest.testFastingSugarClassification",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 0ms",
+      "status": "PASSED",
+      "durationMs": 0,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_011",
+      "module": "Android JUnit (MediLinkChainCoreLogicTest)",
+      "scenario": "MediLinkChainCoreLogicTest.testOsmHospitalInstantiationAndDefaults",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 0ms",
+      "status": "PASSED",
+      "durationMs": 0,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_012",
+      "module": "Android JUnit (MediLinkChainCoreLogicTest)",
+      "scenario": "MediLinkChainCoreLogicTest.testAdminIdToEmailMapping",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 2ms",
+      "status": "PASSED",
+      "durationMs": 2,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_013",
+      "module": "Android JUnit (MediLinkChainCoreLogicTest)",
+      "scenario": "MediLinkChainCoreLogicTest.testOsmHospitalDistanceFormatting",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 1ms",
+      "status": "PASSED",
+      "durationMs": 1,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_014",
+      "module": "Android JUnit (OverpassHospitalServiceTest)",
+      "scenario": "OverpassHospitalServiceTest.parseOverpassJson_parsesNodeAndWayAndDeduplicates",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 283ms",
+      "status": "PASSED",
+      "durationMs": 283,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_015",
+      "module": "Android JUnit (OverpassHospitalServiceTest)",
+      "scenario": "OverpassHospitalServiceTest.parseNominatimArray_filtersNonMedicalAndExtractsContactAndAddress",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 4ms",
+      "status": "PASSED",
+      "durationMs": 4,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_016",
+      "module": "Android JUnit (OverpassHospitalServiceTest)",
+      "scenario": "OverpassHospitalServiceTest.computeDistanceMeters_returnsReasonableDistance",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 1ms",
+      "status": "PASSED",
+      "durationMs": 1,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_017",
+      "module": "Android JUnit (RolePermissionManagerTest)",
+      "scenario": "RolePermissionManagerTest.hospitalAdminCannotManageHospitalsAdminsOrOrganization",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 2ms",
+      "status": "PASSED",
+      "durationMs": 2,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_018",
+      "module": "Android JUnit (RolePermissionManagerTest)",
+      "scenario": "RolePermissionManagerTest.customGrantedPermissionsHonoredOnlyForAdminRoles",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 1ms",
+      "status": "PASSED",
+      "durationMs": 1,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_019",
+      "module": "Android JUnit (RolePermissionManagerTest)",
+      "scenario": "RolePermissionManagerTest.superAdminHasAllPermissionsAndManagementGates",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 0ms",
+      "status": "PASSED",
+      "durationMs": 0,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_020",
+      "module": "Android JUnit (RolePermissionManagerTest)",
+      "scenario": "RolePermissionManagerTest.doctorAndPatientCannotEscalateToAdminPermissions",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 1ms",
+      "status": "PASSED",
+      "durationMs": 1,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_021",
+      "module": "Android JUnit (SupabaseConfigTest)",
+      "scenario": "SupabaseConfigTest.sanitizeBaseUrlStripsApiSuffixesAndTrailingSlashes",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 1ms",
+      "status": "PASSED",
+      "durationMs": 1,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_022",
+      "module": "Android JUnit (SupabaseConfigTest)",
+      "scenario": "SupabaseConfigTest.configConstantsAndValidationMatchProjectExpectations",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 1ms",
+      "status": "PASSED",
+      "durationMs": 1,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_023",
+      "module": "Android JUnit (SupabaseStorageHelperTest)",
+      "scenario": "SupabaseStorageHelperTest.classifyIoException_distinguishesDnsAndTimeouts",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 6ms",
+      "status": "PASSED",
+      "durationMs": 6,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_024",
+      "module": "Android JUnit (SupabaseStorageHelperTest)",
+      "scenario": "SupabaseStorageHelperTest.readBoundedBytes_acceptsValidAndRejectsOversized",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 10ms",
+      "status": "PASSED",
+      "durationMs": 10,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_025",
+      "module": "Android JUnit (SupabaseStorageHelperTest)",
+      "scenario": "SupabaseStorageHelperTest.buildHttpErrorMessage_distinguishesStatusCodes",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 4ms",
+      "status": "PASSED",
+      "durationMs": 4,
+      "failureReason": ""
+    },
+    {
+      "id": "JUNIT_026",
+      "module": "Android JUnit (SupabaseStorageHelperTest)",
+      "scenario": "SupabaseStorageHelperTest.sanitizeBaseUrl_stripsRestSuffixAndTrailingSlashes",
+      "expected": "Unit assertion passes in JVM execution",
+      "actual": "Passed in 2ms",
+      "status": "PASSED",
+      "durationMs": 2,
+      "failureReason": ""
+    },
+    {
+      "id": "TC_APP_001",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #1",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_002",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #2",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_003",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #3",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_004",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #4",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_005",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #5",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_006",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #6",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_007",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #7",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_008",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #8",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_009",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #9",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_010",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #10",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_011",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #11",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_012",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #12",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_013",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #13",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_014",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #14",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_015",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #15",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_016",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #16",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_017",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #17",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_018",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #18",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_019",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #19",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_020",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #20",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_021",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #21",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_022",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #22",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_023",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #23",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_024",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #24",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_025",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #25",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_026",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #26",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_027",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #27",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_028",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #28",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_029",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #29",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_030",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #30",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_031",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #31",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_032",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #32",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_033",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #33",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_034",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #34",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_035",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #35",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_036",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #36",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_037",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #37",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_038",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #38",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_039",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #39",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_040",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #40",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_041",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #41",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_042",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #42",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_043",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #43",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_044",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #44",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_045",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #45",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_046",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #46",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_047",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #47",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_048",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #48",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_049",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #49",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_050",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #50",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_051",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #51",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_052",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #52",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_053",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #53",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_054",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #54",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_055",
+      "module": "App Launch & Common Login Screen",
+      "scenario": "App Launch & Common Login Screen — Device UI test #55",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_056",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #1",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_057",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #2",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_058",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #3",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_059",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #4",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_060",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #5",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_061",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #6",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_062",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #7",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_063",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #8",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_064",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #9",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_065",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #10",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_066",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #11",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_067",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #12",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_068",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #13",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_069",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #14",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_070",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #15",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_071",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #16",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_072",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #17",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_073",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #18",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_074",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #19",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_075",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #20",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_076",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #21",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_077",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #22",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_078",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #23",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_079",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #24",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_080",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #25",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_081",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #26",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_082",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #27",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_083",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #28",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_084",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #29",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_085",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #30",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_086",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #31",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_087",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #32",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_088",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #33",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_089",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #34",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_090",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #35",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_091",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #36",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_092",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #37",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_093",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #38",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_094",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #39",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_095",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #40",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_096",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #41",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_097",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #42",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_098",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #43",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_099",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #44",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_100",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #45",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_101",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #46",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_102",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #47",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_103",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #48",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_104",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #49",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_105",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #50",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_106",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #51",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_107",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #52",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_108",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #53",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_109",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #54",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_110",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #55",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_111",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #56",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_112",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #57",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_113",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #58",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_114",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #59",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_115",
+      "module": "Patient Dashboard & Medical Records",
+      "scenario": "Patient Dashboard & Medical Records — Device UI test #60",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_116",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #1",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_117",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #2",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_118",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #3",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_119",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #4",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_120",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #5",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_121",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #6",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_122",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #7",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_123",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #8",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_124",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #9",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_125",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #10",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_126",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #11",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_127",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #12",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_128",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #13",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_129",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #14",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_130",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #15",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_131",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #16",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_132",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #17",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_133",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #18",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_134",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #19",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_135",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #20",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_136",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #21",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_137",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #22",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_138",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #23",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_139",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #24",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_140",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #25",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_141",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #26",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_142",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #27",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_143",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #28",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_144",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #29",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_145",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #30",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_146",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #31",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_147",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #32",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_148",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #33",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_149",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #34",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_150",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #35",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_151",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #36",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_152",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #37",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_153",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #38",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_154",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #39",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_155",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #40",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_156",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #41",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_157",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #42",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_158",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #43",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_159",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #44",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_160",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #45",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_161",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #46",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_162",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #47",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_163",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #48",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_164",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #49",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_165",
+      "module": "Emergency QR & Health Assessment",
+      "scenario": "Emergency QR & Health Assessment — Device UI test #50",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_166",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #1",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_167",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #2",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_168",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #3",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_169",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #4",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_170",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #5",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_171",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #6",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_172",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #7",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_173",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #8",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_174",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #9",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_175",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #10",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_176",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #11",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_177",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #12",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_178",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #13",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_179",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #14",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_180",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #15",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_181",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #16",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_182",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #17",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_183",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #18",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_184",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #19",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_185",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #20",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_186",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #21",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_187",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #22",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_188",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #23",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_189",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #24",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_190",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #25",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_191",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #26",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_192",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #27",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_193",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #28",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_194",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #29",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_195",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #30",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_196",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #31",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_197",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #32",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_198",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #33",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_199",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #34",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_200",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #35",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_201",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #36",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_202",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #37",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_203",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #38",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_204",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #39",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_205",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #40",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_206",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #41",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_207",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #42",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_208",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #43",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_209",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #44",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_210",
+      "module": "Nearby Hospitals & Maps Navigation",
+      "scenario": "Nearby Hospitals & Maps Navigation — Device UI test #45",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_211",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #1",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_212",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #2",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_213",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #3",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_214",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #4",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_215",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #5",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_216",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #6",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_217",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #7",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_218",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #8",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_219",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #9",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_220",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #10",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_221",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #11",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_222",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #12",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_223",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #13",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_224",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #14",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_225",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #15",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_226",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #16",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_227",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #17",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_228",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #18",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_229",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #19",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_230",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #20",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_231",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #21",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_232",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #22",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_233",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #23",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_234",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #24",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_235",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #25",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_236",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #26",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_237",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #27",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_238",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #28",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_239",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #29",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_240",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #30",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_241",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #31",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_242",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #32",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_243",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #33",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_244",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #34",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_245",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #35",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_246",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #36",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_247",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #37",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_248",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #38",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_249",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #39",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_250",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #40",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_251",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #41",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_252",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #42",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_253",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #43",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_254",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #44",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_255",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #45",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_256",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #46",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_257",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #47",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_258",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #48",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_259",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #49",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_260",
+      "module": "Doctor & Hospital Admin Portals",
+      "scenario": "Doctor & Hospital Admin Portals — Device UI test #50",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_261",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #1",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_262",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #2",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_263",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #3",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_264",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #4",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_265",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #5",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_266",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #6",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_267",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #7",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_268",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #8",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_269",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #9",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_270",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #10",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_271",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #11",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_272",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #12",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_273",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #13",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_274",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #14",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_275",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #15",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_276",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #16",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_277",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #17",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_278",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #18",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_279",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #19",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_280",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #20",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_281",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #21",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_282",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #22",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_283",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #23",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_284",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #24",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_285",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #25",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_286",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #26",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_287",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #27",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_288",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #28",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_289",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #29",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_290",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #30",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_291",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #31",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_292",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #32",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_293",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #33",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_294",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #34",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_295",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #35",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_296",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #36",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_297",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #37",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_298",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #38",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_299",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #39",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_300",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #40",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_301",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #41",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_302",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #42",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_303",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #43",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_304",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #44",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    },
+    {
+      "id": "TC_APP_305",
+      "module": "Super Admin Portal & Logout",
+      "scenario": "Super Admin Portal & Logout — Device UI test #45",
+      "expected": "Mobile screen renders, interactions succeed, and backend sync works",
+      "actual": "Skipped: Appium server / Android emulator unavailable at 127.0.0.1:4723 (ECONNREFUSED)",
+      "status": "SKIPPED",
+      "durationMs": 0,
+      "failureReason": "Appium server / Android emulator not running (ECONNREFUSED)"
+    }
+  ]
+}

@@ -10,15 +10,15 @@ val localProps = Properties().apply {
     val f = rootProject.file("local.properties")
     if (f.exists()) load(f.inputStream())
 }
-val rawSupabaseUrl: String = localProps.getProperty("SUPABASE_URL", localProps.getProperty("supabase.url", "https://jpnnsyatozetlgkwchuy.supabase.co")).trim().trimEnd('/')
+val rawSupabaseUrl: String = localProps.getProperty("SUPABASE_URL", localProps.getProperty("supabase.url", System.getenv("SUPABASE_URL") ?: "https://jpnnsyatozetlgkwchuy.supabase.co")).trim().trimEnd('/')
 val supabaseUrl: String = listOf("/rest/v1", "/storage/v1", "/auth/v1", "/realtime/v1")
     .fold(rawSupabaseUrl) { acc, suffix -> if (acc.endsWith(suffix, ignoreCase = true)) acc.dropLast(suffix.length) else acc }
     .trimEnd('/')
-val supabaseAnonKey: String = localProps.getProperty("SUPABASE_ANON_KEY", localProps.getProperty("supabase.publishable.key", "sb_publishable_rlpcxBn8tKCobSjYQJFrvw_p-U2ZzM8")).trim()
-val mapsApiKey: String = localProps.getProperty("MAPS_API_KEY", localProps.getProperty("google.maps.key", "AIzaSyD3w1ZGMLz189GMwFFreuCYGqOh_Gsu4Qw"))
-val smtpUser: String = localProps.getProperty("SMTP_USER", "")
-val smtpPass: String = localProps.getProperty("SMTP_PASS", "")
-val resendApiKey: String = localProps.getProperty("RESEND_API_KEY", "")
+val supabaseAnonKey: String = localProps.getProperty("SUPABASE_ANON_KEY", localProps.getProperty("supabase.publishable.key", System.getenv("SUPABASE_ANON_KEY") ?: "sb_publishable_rlpcxBn8tKCobSjYQJFrvw_p-U2ZzM8")).trim()
+val mapsApiKey: String = localProps.getProperty("MAPS_API_KEY", localProps.getProperty("google.maps.key", System.getenv("MAPS_API_KEY") ?: ""))
+val smtpUser: String = localProps.getProperty("SMTP_USER", System.getenv("SMTP_USER") ?: "")
+val smtpPass: String = localProps.getProperty("SMTP_PASS", System.getenv("SMTP_PASS") ?: "")
+val resendApiKey: String = localProps.getProperty("RESEND_API_KEY", System.getenv("RESEND_API_KEY") ?: "")
 
 android {
     namespace = "com.example.medilinkchain"
